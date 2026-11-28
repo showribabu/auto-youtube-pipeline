@@ -286,5 +286,14 @@
     "video_id": "js9lBHow9_0",
     "video_path": "/home/runner/work/auto-youtube-pipeline/auto-youtube-pipeline/output/kids_en/20261128_161742_The_Friendly_Dragon_Shorts.mp4",
     "dry_run": false
+  },
+  {
+    "date": "2026-11-28",
+    "category": "kids",
+    "lang": "en",
+    "title": "The Magic Paintbrush #Shorts",
+    "video_id": "oLBjwcbG8vo",
+    "video_path": "/home/runner/work/auto-youtube-pipeline/auto-youtube-pipeline/output/kids_en/20261128_195843_The_Magic_Paintbrush_Shorts.mp4",
+    "dry_run": false
   }
 ]
