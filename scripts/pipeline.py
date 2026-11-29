@@ -294,10 +294,8 @@ def run_scheduled_slot(dry_run: bool = False, slot: str | None = None) -> list[d
 
 
 def run_all_categories(dry_run: bool = False):
-    """Run every category × every enabled language (14 categories × 3 = 42 videos)."""
-    ALL_CATEGORIES = ["devotional", "weather", "news", "facts", "motivational",
-                      "health", "language", "books", "cooking", "kids",
-                      "tech", "crypto", "history", "gaming"]
+    """Run all primary active categories across enabled languages."""
+    ALL_CATEGORIES = ["trending_devotional", "trending_facts", "trending_news", "history"]
     results = []
     quota_hit = False
     for cat in ALL_CATEGORIES:
