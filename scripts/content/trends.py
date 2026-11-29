@@ -244,7 +244,7 @@ CULTURAL_TREND_STORIES = [
         "id": "space_solar_storm_carrington",
         "category": "trending_news",
         "wiki_slug": "Carrington_Event",
-        "search_query": "solar flare space storm aurora",
+        "search_query": "solar flare Sun",
         "keywords": ["solar", "storm", "sun", "space", "satellite"],
         "visual_key": "space_astronomy",
         "te": {
@@ -272,7 +272,7 @@ CULTURAL_TREND_STORIES = [
         "id": "science_deep_ocean_mystery",
         "category": "trending_facts",
         "wiki_slug": "Mariana_Trench",
-        "search_query": "Mariana Trench deep ocean creature",
+        "search_query": "deep sea creature",
         "keywords": ["ocean", "mariana", "deep", "sea", "creatures"],
         "visual_key": "nature_wonder",
         "te": {
@@ -300,7 +300,7 @@ CULTURAL_TREND_STORIES = [
         "id": "human_brain_power",
         "category": "trending_facts",
         "wiki_slug": "Human_brain",
-        "search_query": "human brain cortex neural",
+        "search_query": "human brain model anatomy",
         "keywords": ["brain", "electricity", "neurons", "mind", "power"],
         "visual_key": "tech_ai",
         "te": {
