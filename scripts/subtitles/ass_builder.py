@@ -37,6 +37,10 @@ def build_kinetic_ass(
     Compile word timings into an .ass subtitle file with word-by-word gold pop highlighting.
     Returns: path to generated .ass file.
     """
+    import platform
+    if font_name == "Nirmala UI" and platform.system() != "Windows":
+        font_name = "Noto Sans Telugu, Lohit Telugu, DejaVu Sans"
+
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
 
     header = f"""[Script Info]

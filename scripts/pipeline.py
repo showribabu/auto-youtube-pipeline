@@ -74,6 +74,7 @@ def run_category(category: str, dry_run: bool = False, lang: str = "en") -> dict
     """Generate a high-retention video for one category in a given language and upload it."""
     from content.dedup import load_recent_titles, clean_title
     from content.vault import get_story, STORY_VAULTS
+    from content.trends import get_trending_story
     from voice.synthesizer import generate_speech
     from voice.voices import get_voice
     from visual.compositor import render_pro_short
@@ -84,51 +85,21 @@ def run_category(category: str, dry_run: bool = False, lang: str = "en") -> dict
 
     recent_titles = load_recent_titles(LEDGER_PATH, days=60)
 
-    # 1. Select fresh, high-hook narrative (prioritizing the 100+ topic vault)
-    if category.lower() in STORY_VAULTS:
+    # 1. Select fresh, high-hook narrative (prioritizing trending and viral Telugu content)
+    is_native_lang = False
+    norm_cat = category.lower()
+    if norm_cat.startswith("trending_") or norm_cat in ["devotional", "facts", "news", "history"]:
+        content = get_trending_story(category, lang=lang, recent_titles=recent_titles)
+        is_native_lang = True
+    elif norm_cat in STORY_VAULTS:
         content = get_story(category, recent_titles, lang=lang)
+        is_native_lang = False
     else:
-        import categories.kids as kids_mod
-        import categories.news as news_mod
-        import categories.weather as weather_mod
-        import categories.facts as facts_mod
-        import categories.motivational as motiv_mod
-        import categories.tech as tech_mod
-        import categories.crypto as crypto_mod
-        import categories.health as health_mod
-        import categories.history as history_mod
-        import categories.gaming as gaming_mod
-        import categories.language_learning as lang_mod
-        import categories.books as books_mod
-        import categories.cooking as cooking_mod
-        import categories.devotional as dev_mod
+        content = get_trending_story(category, lang=lang, recent_titles=recent_titles)
+        is_native_lang = True
 
-        generators = {
-            "devotional":     dev_mod.generate_devotional_content,
-            "kids":           kids_mod.generate_kids_content,
-            "news":           news_mod.generate_news_content,
-            "weather":        weather_mod.generate_weather_content,
-            "facts":          facts_mod.generate_fact_content,
-            "motivational":   motiv_mod.generate_motivational_content,
-            "tech":           tech_mod.generate_tech_content,
-            "crypto":         crypto_mod.generate_crypto_content,
-            "health":         health_mod.generate_health_content,
-            "history":        history_mod.generate_history_content,
-            "gaming":         gaming_mod.generate_gaming_content,
-            "language":       lang_mod.generate_language_content,
-            "books":          books_mod.generate_book_content,
-            "cooking":        cooking_mod.generate_cooking_content,
-        }
-        gen = generators.get(category)
-        if not gen:
-            logger.error(f"Unknown category: {category}")
-            return None
-        import inspect
-        sig = inspect.signature(gen)
-        content = gen(lang=lang) if "lang" in sig.parameters else gen()
-
-    # Translate content for non-English languages if needed
-    if lang != "en" and category.lower() not in ["devotional"]:
+    # Translate content only if it was not already natively written in the target language
+    if lang != "en" and not is_native_lang:
         content = translate_content(content, lang)
 
     is_shorts = category in SHORTS_CATEGORIES
@@ -282,11 +253,11 @@ def run_category(category: str, dry_run: bool = False, lang: str = "en") -> dict
 
 def run_scheduled_slot(dry_run: bool = False, slot: str | None = None) -> list[dict]:
     """
-    Intelligently select 2-3 videos for the current time slot.
-    Morning (~02:15 UTC / 07:45 IST): Devotional (Telugu), Weather (Telugu), Motivation (Hindi)
-    Midday (~07:20 UTC / 12:50 IST): Facts (Telugu), Cooking (Hindi), Health (English)
-    Afternoon (~12:15 UTC / 17:45 IST): Tech (English), News (Telugu), Crypto (English)
-    Evening (~15:20 UTC / 20:50 IST): History (Telugu), Kids (English), Books (Hindi)
+    Telugu-First Viral Shorts Schedule:
+    Morning (~02:15 UTC / 07:45 IST): Temple Mysteries & Sacred Culture (Telugu)
+    Midday (~07:20 UTC / 12:50 IST): Mind-Blowing Science & Nature (Telugu)
+    Afternoon (~12:15 UTC / 17:45 IST): Tech Breakthroughs & Space Events (Telugu)
+    Evening (~15:20 UTC / 20:50 IST): Ancient Wonders & Historical Legends (Telugu)
     """
     utc_hour = datetime.utcnow().hour
     if slot is None:
@@ -300,10 +271,10 @@ def run_scheduled_slot(dry_run: bool = False, slot: str | None = None) -> list[d
             slot = "evening"
 
     SCHEDULE_PLANS = {
-        "morning":   [("devotional", "te"), ("weather", "te"), ("motivational", "hi")],
-        "midday":    [("facts", "te"), ("cooking", "hi"), ("health", "en")],
-        "afternoon": [("tech", "en"), ("news", "te"), ("crypto", "en")],
-        "evening":   [("history", "te"), ("kids", "en"), ("books", "hi")],
+        "morning":   [("trending_devotional", "te")],  # Temple Mysteries, Festivals & Sacred Wonders (Telugu)
+        "midday":    [("trending_facts", "te")],       # Viral Nature, Space & Human Curiosity (Telugu)
+        "afternoon": [("trending_news", "te")],        # Breakthrough Tech & Cosmic Events (Telugu)
+        "evening":   [("history", "te")],              # Lepakshi, Kohinoor, Ancient Wonders (Telugu)
     }
 
     plan = SCHEDULE_PLANS.get(slot, SCHEDULE_PLANS["morning"])

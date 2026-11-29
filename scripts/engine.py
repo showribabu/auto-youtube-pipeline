@@ -21,11 +21,12 @@ try:
 except ImportError:
     from illustrations import get_thematic_artwork
 
-# All 14 categories default to vertical 9:16 Shorts (1080x1920) for maximum viral reach
+# All categories default to vertical 9:16 Shorts (1080x1920) for maximum viral reach
 SHORTS_CATEGORIES = {
     "devotional", "weather", "news", "facts", "motivational",
     "health", "language", "books", "cooking", "kids",
-    "tech", "crypto", "history", "gaming"
+    "tech", "crypto", "history", "gaming",
+    "trending_devotional", "trending_news", "trending_facts"
 }
 
 # High-converting competitor-grade prompts with realistic human presenters, expressive characters & cinematic lighting
