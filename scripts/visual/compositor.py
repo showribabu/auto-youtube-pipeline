@@ -34,10 +34,28 @@ def _get_category_photo(category: str, slide_idx: int, work_dir: str, visual_url
         target_url = visual_urls[slide_idx % len(visual_urls)]
         try:
             import urllib.request
-            req = urllib.request.Request(target_url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=12) as r, open(cache_path, "wb") as f:
+            from PIL import Image
+            headers = {"User-Agent": "OmniPulsePipeline/2.0 (https://github.com/showribabu/auto-youtube-pipeline; admin@omnipulse.org)"}
+            req = urllib.request.Request(target_url, headers=headers)
+            with urllib.request.urlopen(req, timeout=15) as r, open(cache_path, "wb") as f:
                 f.write(r.read())
             if os.path.exists(cache_path) and os.path.getsize(cache_path) > 10_000:
+                with Image.open(cache_path) as im:
+                    im = im.convert("RGB")
+                    tw, th = 1080, 1920
+                    target_ratio = tw / th
+                    w, h = im.size
+                    curr_ratio = w / h
+                    if curr_ratio > target_ratio:
+                        new_w = int(h * target_ratio)
+                        offset = (w - new_w) // 2
+                        im = im.crop((offset, 0, offset + new_w, h))
+                    else:
+                        new_h = int(w / target_ratio)
+                        offset = (h - new_h) // 2
+                        im = im.crop((0, offset, w, offset + new_h))
+                    im = im.resize((tw, th), Image.Resampling.LANCZOS)
+                    im.save(cache_path, "JPEG", quality=95)
                 return cache_path
         except Exception as e:
             logger.warning(f"Curated photo download failed for {target_url}: {e}")
