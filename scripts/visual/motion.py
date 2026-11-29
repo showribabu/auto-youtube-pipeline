@@ -37,6 +37,7 @@ def create_ken_burns_clip(
     vf = (
         f"scale=1080:1920:force_original_aspect_ratio=increase,"
         f"crop=1080:1920,"
+        f"eq=contrast=1.28:brightness=-0.03:saturation=1.4,"
         f"zoompan=z='{zoom_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
         f"d={total_frames}:s=1080x1920:fps={fps}"
     )

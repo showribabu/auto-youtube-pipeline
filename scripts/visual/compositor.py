@@ -112,27 +112,19 @@ def render_pro_short(
 
     # 3. Compile kinetic .ass subtitles
     ass_path = os.path.join(work_dir, "kinetic_subtitles.ass")
-    build_kinetic_ass(word_timings, ass_path, font_name="Nirmala UI", font_size=56, words_per_cue=2)
+    build_kinetic_ass(word_timings, ass_path, font_name="Nirmala UI", font_size=64, words_per_cue=2)
 
-    # 4. Generate visual scene clips (2.5s to 3.5s per scene, calibrated with crossfades)
+    # 4. Generate high-velocity visual scene clips (2.5s rapid cuts with crossfades)
     crossfade_dur = 0.35
-    num_scenes = max(4, int(total_dur / 3.0))
+    num_scenes = max(6, int(total_dur / 2.6))
     scene_dur = round((total_dur + (num_scenes - 1) * crossfade_dur) / num_scenes, 2)
     scene_clips = []
 
-    # Scene 0: Frame 0 Hook Card (Curiosity question billboard)
-    base_bg_0 = _get_category_photo(category, 0, work_dir, visual_urls=visual_urls)
-    hook_card_img = os.path.join(work_dir, "frame_0_hook.png")
-    generate_frame_0_hook_card(hook_text or title, category, base_bg_0, hook_card_img)
-    hook_clip_path = os.path.join(work_dir, "scene_000_hook.mp4")
-    create_ken_burns_clip(hook_card_img, scene_dur, hook_clip_path, zoom_in=True)
-    scene_clips.append(hook_clip_path)
-
-    # Subsequent Scenes: High-action topic visual clips
-    for idx in range(1, num_scenes):
+    # Pure cinematic visual scenes (no static Pillow text overlay blocking the video)
+    for idx in range(num_scenes):
         scene_clip_path = os.path.join(work_dir, f"scene_{idx:03d}.mp4")
         photo_path = _get_category_photo(category, idx, work_dir, visual_urls=visual_urls)
-        create_ken_burns_clip(photo_path, scene_dur, scene_clip_path, zoom_in=(idx % 2 == 1))
+        create_ken_burns_clip(photo_path, scene_dur, scene_clip_path, zoom_in=(idx % 2 == 0))
         scene_clips.append(scene_clip_path)
 
     # 5. Stitch visual scenes with crossfades
