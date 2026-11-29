@@ -175,13 +175,14 @@ def run_category(category: str, dry_run: bool = False, lang: str = "en") -> dict
         logger.error(f"[QA REJECTED] Video failed QA suite: {qa_msg}")
         return None
 
-    # Step 4: Generate cinematic thumbnail
+    # Step 4: Generate cinematic thumbnail (competitor-grade 4K hook cover)
     try:
+        primary_bg = visual_urls[0] if (visual_urls and len(visual_urls) > 0) else None
         generate_cinematic_thumbnail(
             title=title,
             category=category,
             lang=lang,
-            base_bg=None,
+            base_bg=primary_bg,
             output_path=thumbnail_path,
             is_shorts=is_shorts,
         )

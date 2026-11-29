@@ -96,7 +96,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             for j, w_obj in enumerate(chunk):
                 w_text = w_obj["word"]
                 if j == active_idx:
-                    line_parts.append(f"{{\\c&H0000DDFF&}}{w_text}{{\\c&H00FFFFFF&}}")
+                    line_parts.append(f"{{\\c&H0000DDFF&\\fscx114\\fscy114\\t(0,130,\\fscx100\\fscy100)}}{w_text}{{\\c&H00FFFFFF&}}")
                 else:
                     line_parts.append(w_text)
 

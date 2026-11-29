@@ -19,26 +19,35 @@ def create_ken_burns_clip(
     duration: float,
     output_path: str,
     zoom_in: bool = True,
-    fps: int = 30
+    fps: int = 30,
+    motion_type: int = 0
 ) -> str:
     """
-    Apply continuous cinematic camera push-in or pull-out zoom to a still image.
-    Produces vertical 1080x1920 MP4 at specified FPS.
+    Apply continuous cinematic camera push-in, pull-out, or pan to a still image.
+    Produces vertical 1080x1920 MP4 at specified FPS with rich cinema color grading.
     """
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
     total_frames = int(duration * fps) + 5
 
-    # Smooth subtle zoom from 1.0 to 1.14
-    if zoom_in:
-        zoom_expr = "min(zoom+0.0012,1.14)"
+    # Diverse camera motions: 0=Zoom In, 1=Zoom Out, 2=Slow Pan Up
+    if motion_type == 1 or not zoom_in:
+        zoom_expr = "max(1.18-0.0018*on,1.0)"
+        pan_x = "iw/2-(iw/zoom/2)"
+        pan_y = "ih/2-(ih/zoom/2)"
+    elif motion_type == 2:
+        zoom_expr = "1.12"
+        pan_x = "iw/2-(iw/zoom/2)"
+        pan_y = f"(ih-ih/zoom)*(1-on/{total_frames})"
     else:
-        zoom_expr = "max(1.14-0.0012*on,1.0)"
+        zoom_expr = "min(zoom+0.0018,1.18)"
+        pan_x = "iw/2-(iw/zoom/2)"
+        pan_y = "ih/2-(ih/zoom/2)"
 
     vf = (
         f"scale=1080:1920:force_original_aspect_ratio=increase,"
         f"crop=1080:1920,"
-        f"eq=contrast=1.28:brightness=-0.03:saturation=1.4,"
-        f"zoompan=z='{zoom_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+        f"eq=contrast=1.30:brightness=-0.02:saturation=1.45,"
+        f"zoompan=z='{zoom_expr}':x='{pan_x}':y='{pan_y}':"
         f"d={total_frames}:s=1080x1920:fps={fps}"
     )
 

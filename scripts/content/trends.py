@@ -70,64 +70,8 @@ CURATED_TREND_VISUALS = {
     ]
 }
 
-# Live Calendar & Trending Cultural Master Stories with Historical Conflict & Backstory
+# Live Calendar & Trending Cultural Master Stories with Dramatic Conflict & High-Tension Cliffhangers
 CULTURAL_TREND_STORIES = [
-    {
-        "id": "tiruvannamalai_karthigai_deepam",
-        "category": "trending_devotional",
-        "wiki_slug": "Annamalaiyar_Temple",
-        "search_query": "Annamalaiyar Temple Tiruvannamalai Deepam",
-        "keywords": ["deepam", "karthigai", "tiruvannamalai", "arunachala", "shiva", "fire"],
-        "visual_key": "temple_fire",
-        "te": {
-            "title": "మీకు తెలుసా? తిరువణ్ణామలై మహా దీపం వెనుక ఉన్న అసలు చరిత్ర? #Shorts",
-            "hook": "మీకు తెలుసా? అరుణాచల కొండపై వెలిగే తిరువణ్ణామలై మహా దీపం అసలు చరిత్ర?",
-            "lines": [
-                "మీకు తెలుసా? బ్రహ్మ మరియు విష్ణువుల మధ్య ఎవరు గొప్ప అనే తీవ్ర వివాదం వచ్చినప్పుడు ఈ చరిత్ర మొదలైంది!",
-                "వారి అహంకారాన్ని అణచడానికి పరమశివుడు ఆది, అంతం లేని మహా అగ్ని స్తంభంలా ఆవిర్భవించాడు.",
-                "ఆ ప్రచండ అగ్నిని శాంతింపజేయడానికి శివుడు అరుణాచల పర్వతంగా స్థిరపడ్డాడని పురాణాలు చెబుతున్నాయి.",
-                "ఆ దివ్య అగ్ని లింగానికి ప్రతీకగానే ప్రతి కార్తిక పౌర్ణమినాడు 2,668 అడుగుల కొండపై ఈ మహా దీపం వెలిగిస్తారు, అందుకే..."
-            ]
-        },
-        "en": {
-            "title": "Did You Know The Epic Cosmic Origin Of Tiruvannamalai Maha Deepam? #Shorts",
-            "hook": "Did You Know The Dramatic Cosmic History Behind Tiruvannamalai Deepam?",
-            "lines": [
-                "Did you know this ancient sacred tradition began when Brahma and Vishnu clashed over who was supreme?",
-                "To shatter their ego, Lord Shiva appeared between them as an infinite pillar of cosmic flame.",
-                "To cool that overwhelming cosmic fire, Shiva transformed Himself into the holy mountain Arunachala.",
-                "As an eternal tribute to that Agni Lingam, this sacred fire is rekindled every year on the 2,668-foot peak, which is why..."
-            ]
-        }
-    },
-    {
-        "id": "tirumala_seven_hills_mystery",
-        "category": "trending_devotional",
-        "wiki_slug": "Venkateswara_Temple,_Tirumala",
-        "search_query": "Venkateswara Temple Tirumala Ananda Nilayam",
-        "keywords": ["tirupati", "tirumala", "venkateswara", "balaji", "temple", "ananda nilayam"],
-        "visual_key": "temple_mystery",
-        "te": {
-            "title": "మీకు తెలుసా? తిరుమల ఆనంద నిలయం అంతుచిక్కని రహస్యాలు? #Shorts",
-            "hook": "మీకు తెలుసా? తిరుమల ఆనంద నిలయంలో జరిగే ఈ అద్భుతం?",
-            "lines": [
-                "మీకు తెలుసా? తిరుమల శ్రీవారి మూలవిరాట్ విగ్రహం ఎల్లప్పుడూ నూట పది డిగ్రీల ఫారెన్‌హీట్ వేడితో ఉంటుంది!",
-                "స్వామివారి వీపుపై చెవి ఆనించి వింటే సముద్రపు ఘోష స్పష్టంగా వినిపిస్తుందని అర్చకులు చెబుతారు.",
-                "గర్భగుడిలోని పచ్చ కర్పూరం రాతి విగ్రహాలను సైతం కరిగించే శక్తి కలిగి ఉన్నా, స్వామివారి శిలకు ఏమీ కాదు.",
-                "శతాబ్దాలుగా శాస్త్రవేత్తలను సైతం ఆశ్చర్యపరుస్తున్న ఈ దివ్య రహస్యం..."
-            ]
-        },
-        "en": {
-            "title": "Did You Know The Unexplained Mysteries Of Tirupati Temple? #Shorts",
-            "hook": "Did You Know The Mysterious Phenomenon Inside Tirupati Temple?",
-            "lines": [
-                "Did you know the sacred idol at Tirumala Tirupati naturally maintains a temperature of 110 degrees Fahrenheit?",
-                "If you press your ear gently behind the deity, devotees say you can clearly hear the roaring sound of ocean waves.",
-                "Special raw camphor that erodes solid granite has zero corrosive effect on this ancient sacred stone.",
-                "Centuries later, modern science still cannot explain how this divine phenomenon occurs, which is why..."
-            ]
-        }
-    },
     {
         "id": "lepakshi_hanging_pillar",
         "category": "history",
@@ -136,51 +80,23 @@ CULTURAL_TREND_STORIES = [
         "keywords": ["lepakshi", "pillar", "andhra", "temple", "hanging"],
         "visual_key": "temple_mystery",
         "te": {
-            "title": "మీకు తెలుసా? లేపాక్షి గాలిలో తేలే స్తంభం వెనుక జరిగిన వింత సంఘటన? #Shorts",
-            "hook": "మీకు తెలుసా? లేపాక్షి గాలిలో వేలాడే స్తంభం వెనుక జరిగిన వింత సంఘటన?",
+            "title": "లేపాక్షి గాలిలో తేలే స్తంభం: బ్రిటిష్ ఇంజనీర్ పారిపోయిన అసలు రహస్యం! #Shorts",
+            "hook": "లేపాక్షి ఆలయంలో గాలిలో వేలాడే స్తంభాన్ని కదిలిస్తే ఏం జరిగిందో తెలుసా?",
             "lines": [
-                "మీకు తెలుసా? 1910లో ఒక బ్రిటిష్ ఇంజనీర్ లేపాక్షి స్తంభం నేలను తాకకుండా ఎలా ఉందో తెలుసుకోవాలని ప్రయత్నించాడు!",
-                "ఆయన ఇనుప రాడ్‌తో ఆ స్తంభాన్ని కదిలించగానే, ఆలయంలోని మొత్తం డెబ్బై రాతి స్తంభాలు ఒక్కసారిగా ఊగిపోయాయి.",
+                "1910లో ఒక బ్రిటిష్ ఇంజనీర్ లేపాక్షి రాతి స్తంభం నేలను తాకకుండా ఎలా ఉందో చూడాలని ప్రయత్నించాడు!",
+                "ఆయన ఇనుప రాడ్‌తో ఆ స్తంభాన్ని కొద్దిగా కదిలించగానే, ఆలయంలోని మొత్తం డెబ్బై రాతి స్తంభాలు ఒక్కసారిగా ఊగిపోయాయి!",
                 "పైకప్పు మొత్తం కూలిపోయే ప్రమాదం రావడంతో ఆ ఇంజనీర్ భయంతో ప్రాణాలు అరచేతిలో పెట్టుకుని పారిపోయాడు.",
-                "విజయనగర సామ్రాజ్య శిల్పుల ఈ అంతుచిక్కని యాంటీ గ్రావిటీ ఇంజనీరింగ్ అద్భుతం ఎందుకంటే..."
+                "విజయనగర సామ్రాజ్య శిల్పుల ఈ అంతుచిక్కని యాంటీ గ్రావిటీ ఆర్కిటెక్చర్ నేటి సైన్స్‌కు సైతం సవాల్ విసురుతోంది, ఎందుకంటే..."
             ]
         },
         "en": {
-            "title": "Did You Know What Happened When A British Engineer Tried To Move Lepakshi's Pillar? #Shorts",
-            "hook": "Did You Know The Terrifying Incident Behind Lepakshi's Hanging Pillar?",
+            "title": "The Terrifying Mystery When An Engineer Tried To Move Lepakshi's Pillar! #Shorts",
+            "hook": "What Happened When A British Engineer Tried To Move Lepakshi's Hanging Pillar?",
             "lines": [
-                "Did you know in 1910, a British engineer attempted to uncover why Lepakshi's stone pillar hangs in mid-air?",
-                "The moment he levered an iron crowbar beneath it, all seventy temple pillars began violently shaking.",
-                "Fearing the entire ancient stone ceiling would collapse upon him, the engineer fled in panic.",
-                "How 16th-century Vijayanagara architects achieved this anti-gravity balance remains an unsolved mystery, because..."
-            ]
-        }
-    },
-    {
-        "id": "brihadeeswara_temple_shadow",
-        "category": "trending_devotional",
-        "wiki_slug": "Brihadisvara_Temple",
-        "search_query": "Brihadisvara Temple Thanjavur tower",
-        "keywords": ["tanjore", "brihadeeswara", "chola", "temple", "shadow"],
-        "visual_key": "temple_mystery",
-        "te": {
-            "title": "మీకు తెలుసా? తంజావూరు ఆలయ శిఖరం నీడ ఎందుకు పడదు? #Shorts",
-            "hook": "మీకు తెలుసా? వెయ్యేళ్ల క్రితం నిర్మించిన ఈ ఆలయ అద్భుత ఇంజనీరింగ్?",
-            "lines": [
-                "మీకు తెలుసా? తంజావూరు బృహదీశ్వర ఆలయ గోపురం శిఖరంపై ఎనభై టన్నుల భారీ ఏకశిలా రాయి ఉంది!",
-                "మధ్యాహ్నం వేళ ఈ భారీ ఆలయ గోపురం నీడ నేలపై అస్సలు పడకపోవడం వెయ్యేళ్ల ఇంజనీరింగ్ అద్భుతం.",
-                "ఎలాంటి సిమెంట్ లేదా జిగురు లేకుండా కేవలం ఇంటర్‌లాకింగ్ రాళ్లతోనే భూకంపాలను తట్టుకుని నిలిచింది.",
-                "చోళ చక్రవర్తులు సాధించిన ఈ అసాధారణ ఆర్కిటెక్చర్ రహస్యం ఏమిటంటే..."
-            ]
-        },
-        "en": {
-            "title": "Did You Know The 1,000-Year Engineering Secret Of Tanjore Temple? #Shorts",
-            "hook": "Did You Know Why Tanjore Temple's Shadow Never Falls At Noon?",
-            "lines": [
-                "Did you know an eighty-ton single solid granite dome sits atop the grand Brihadisvara Temple tower?",
-                "At exact midday, the shadow of the main sanctuary tower never falls upon the ground.",
-                "Built one thousand years ago without any cement, its interlocking stones survived six massive earthquakes.",
-                "Historians still wonder how ancient Chola architects placed an 80-ton stone at 216 feet, which is why..."
+                "In 1910, a British engineer attempted to uncover why Lepakshi's massive stone pillar hangs entirely in mid-air!",
+                "The moment he levered an iron crowbar beneath it, all seventy stone temple pillars began violently shaking!",
+                "Fearing the entire ancient ceiling was collapsing, the terrified engineer fled for his life.",
+                "How 16th-century Vijayanagara architects achieved this anti-gravity engineering remains an unsolved mystery, because..."
             ]
         }
     },
@@ -192,20 +108,20 @@ CULTURAL_TREND_STORIES = [
         "keywords": ["ramappa", "warangal", "kakatiya", "floating", "bricks", "unesco"],
         "visual_key": "temple_mystery",
         "te": {
-            "title": "మీకు తెలుసా? నీటిపై తేలే రామప్ప ఆలయ ఇటుకల అంతుచిక్కని రహస్యం? #Shorts",
-            "hook": "మీకు తెలుసా? నీటిలో మునగకుండా తేలే రాళ్లతో కట్టిన ఏకైక ఆలయం రామప్ప?",
+            "title": "నీటిపై తేలే రామప్ప ఆలయ ఇటుకలు: 800 ఏళ్ల అంతుచిక్కని ఇంజనీరింగ్! #Shorts",
+            "hook": "నీటిలో మునగకుండా తేలియాడే రాళ్లతో కట్టిన ప్రపంచంలోని ఏకైక అద్భుతం రామప్ప ఆలయం!",
             "lines": [
-                "మీకు తెలుసా? వరంగల్ సమీపంలోని 800 ఏళ్ల నాటి రామప్ప ఆలయాన్ని నీటిపై తేలే తేలికపాటి ఇటుకలతో నిర్మించారు!",
+                "వరంగల్ సమీపంలోని 800 ఏళ్ల నాటి రామప్ప ఆలయాన్ని నీటిపై తేలే తేలికపాటి ఇటుకలతో నిర్మించారు!",
                 "ఆ ఇటుకల సాంద్రత నీటి కంటే తక్కువగా ఉండటం వల్ల భారీ భూకంపాలు వచ్చినా ఆలయ పైకప్పు చెక్కుచెదరకుండా నిలిచింది.",
                 "కాకతీయుల శిల్పి రామప్ప పేరు మీదుగా వెలసిన ప్రపంచంలోని ఏకైక యునెస్కో ప్రపంచ వారసత్వ సంపద ఇది.",
-                "నేటి ఆధునిక సైంటిస్టులు సైతం ఈ లైట్‌వెయిట్ టెక్నాలజీని చూసి ఆశ్చర్యపోతున్నారు, ఎందుకంటే..."
+                "నేటి ఆధునిక మెటీరియల్ సైంటిస్టులు సైతం ఈ పురాతన టెక్నాలజీని చూసి ఆశ్చర్యపోతున్నారు, ఎందుకంటే..."
             ]
         },
         "en": {
-            "title": "Did You Know Ramappa Temple Was Built With Floating Bricks? #Shorts",
+            "title": "The Ancient Temple Built With Stones That Float On Water! #Shorts",
             "hook": "Did You Know Stones Of Ramappa Temple Actually Float On Water?",
             "lines": [
-                "Did you know 800 years ago, Kakatiya architects built Ramappa Temple using bricks so light they float on water?",
+                "800 years ago, Kakatiya architects built Ramappa Temple using stone bricks so light they literally float on water!",
                 "Because their density was lighter than water, the massive stone gopuram withstood destructive earthquakes without cracking.",
                 "It is the only UNESCO World Heritage temple in the entire world named after its brilliant chief sculptor, Ramappa.",
                 "Modern material scientists are still trying to replicate this 13th-century lightweight masonry secret, because..."
@@ -220,23 +136,107 @@ CULTURAL_TREND_STORIES = [
         "keywords": ["kohinoor", "diamond", "guntur", "kollur", "curse", "andhra"],
         "visual_key": "temple_mystery",
         "te": {
-            "title": "మీకు తెలుసా? కోహినూర్ వజ్రం వెనుక ఉన్న భయంకర శాపం? #Shorts",
-            "hook": "మీకు తెలుసా? ఆంధ్రప్రదేశ్‌లో దొరికిన కోహినూర్ వజ్రం శాపం ఏమిటి?",
+            "title": "కోహినూర్ వజ్రం భయంకర రక్త శాపం: ఆంధ్ర గనుల్లో మొదలైన మరణాల చరిత్ర! #Shorts",
+            "hook": "ఆంధ్రప్రదేశ్ కొల్లూరు గనుల్లో దొరికిన కోహినూర్ వజ్రం వెనుక ఉన్న భయంకర శాపం ఏమిటో తెలుసా?",
             "lines": [
-                "మీకు తెలుసా? ప్రపంచ ప్రసిద్ధ కోహినూర్ వజ్రం ఆంధ్రప్రదేశ్‌లోని గుంటూరు కొల్లూరు గనుల్లో బయటపడింది!",
+                "ప్రపంచ ప్రసిద్ధ కోహినూర్ వజ్రం ఆంధ్రప్రదేశ్‌లోని గుంటూరు కొల్లూరు గనుల్లో బయటపడింది!",
                 "ప్రాచీన శాసనాల ప్రకారం, ఈ వజ్రాన్ని ధరించిన ఏ పురుష చక్రవర్తి అయినా తన రాజ్యాన్ని, ప్రాణాన్ని కోల్పోతాడు.",
-                "మొఘల్ సామ్రాజ్యం నుంచి పర్షియన్ రాజుల వరకు ఈ వజ్రం చేతులు మారిన ప్రతిసారీ తీవ్ర రక్తపాతం జరిగింది.",
-                "ప్రస్తుతం బ్రిటిష్ రాణి కిరీటంలో ఉన్న ఈ వజ్రం చరిత్ర ఇంతటి గగుర్పాటు కలిగించడానికి కారణం ఇదే..."
+                "మొఘల్ చక్రవర్తుల నుంచి పర్షియన్ రాజుల వరకు ఈ వజ్రం చేతులు మారిన ప్రతిసారీ తీవ్ర రక్తపాతం జరిగింది.",
+                "ప్రస్తుతం బ్రిటిష్ రాణి కిరీటంలో ఉన్న ఈ వజ్రాన్ని పురుషులు ఎవరూ ధరించకపోవడానికి అసలు కారణం ఇదే..."
             ]
         },
         "en": {
-            "title": "Did You Know The Deadly Curse Behind The Kohinoor Diamond? #Shorts",
-            "hook": "Did You Know The Kohinoor Diamond Was Found In Andhra Pradesh?",
+            "title": "The Deadly Blood Curse Of The Kohinoor Diamond! #Shorts",
+            "hook": "The Terrifying Curse Behind The Kohinoor Diamond Found In Andhra Mines!",
             "lines": [
-                "Did you know the world's most famous jewel, the Kohinoor diamond, was mined in Kollur, Andhra Pradesh?",
-                "Ancient texts warned that any male monarch who wore the stone would bring ruin and death to his entire empire.",
-                "From the Mughals to Persian conquerors, every king who claimed the gem suffered violent betrayal and loss.",
-                "Today it rests safely in the British Crown Jewels only because male heirs are forbidden from wearing it, which is why..."
+                "The world's most famous jewel, the Kohinoor diamond, was unearthed in Kollur, Andhra Pradesh!",
+                "Ancient texts warned that any male monarch who wore the stone would bring instant ruin and death to his empire.",
+                "From Mughal emperors to Persian conquerors, every king who claimed the gem suffered violent betrayal and death.",
+                "Today it rests safely in the British Crown Jewels only because male heirs are strictly forbidden from wearing it, which is why..."
+            ]
+        }
+    },
+    {
+        "id": "tiruvannamalai_karthigai_deepam",
+        "category": "trending_devotional",
+        "wiki_slug": "Annamalaiyar_Temple",
+        "search_query": "Annamalaiyar Temple Tiruvannamalai Deepam",
+        "keywords": ["deepam", "karthigai", "tiruvannamalai", "arunachala", "shiva", "fire"],
+        "visual_key": "temple_fire",
+        "te": {
+            "title": "అరుణాచల కొండపై వెలిగే మహా అగ్ని: బ్రహ్మ విష్ణువుల వివాదం వెనుక అసలు చరిత్ర! #Shorts",
+            "hook": "అరుణాచల కొండపై వెలిగే తిరువణ్ణామలై మహా దీపం వెనుక ఉన్న భయంకర చరిత్ర ఏమిటో తెలుసా?",
+            "lines": [
+                "బ్రహ్మ మరియు విష్ణువుల మధ్య ఎవరు గొప్ప అనే తీవ్ర వివాదం వచ్చినప్పుడు ఈ చరిత్ర మొదలైంది!",
+                "వారి అహంకారాన్ని అణచడానికి పరమశివుడు ఆది, అంతం లేని మహా అగ్ని స్తంభంలా ఆవిర్భవించాడు.",
+                "ఆ ప్రచండ అగ్నిని శాంతింపజేయడానికి శివుడు అరుణాచల పర్వతంగా స్థిరపడ్డాడని పురాణాలు చెబుతున్నాయి.",
+                "ఆ దివ్య అగ్ని లింగానికి ప్రతీకగానే ప్రతి కార్తిక పౌర్ణమినాడు 2,668 అడుగుల కొండపై ఈ మహా దీపం వెలిగిస్తారు, అందుకే..."
+            ]
+        },
+        "en": {
+            "title": "The Dramatic Cosmic Origin Of Tiruvannamalai Deepam! #Shorts",
+            "hook": "The Dramatic Cosmic History Behind Tiruvannamalai Deepam!",
+            "lines": [
+                "This ancient sacred tradition began when Brahma and Vishnu clashed over who was supreme!",
+                "To shatter their ego, Lord Shiva appeared between them as an infinite pillar of cosmic flame.",
+                "To cool that overwhelming cosmic fire, Shiva transformed Himself into the holy mountain Arunachala.",
+                "As an eternal tribute to that Agni Lingam, this sacred fire is rekindled every year on the 2,668-foot peak, which is why..."
+            ]
+        }
+    },
+    {
+        "id": "tirumala_seven_hills_mystery",
+        "category": "trending_devotional",
+        "wiki_slug": "Venkateswara_Temple,_Tirumala",
+        "search_query": "Venkateswara Temple Tirumala Ananda Nilayam",
+        "keywords": ["tirupati", "tirumala", "venkateswara", "balaji", "temple", "ananda nilayam"],
+        "visual_key": "temple_mystery",
+        "te": {
+            "title": "తిరుమల ఆనంద నిలయం గర్భగుడి రహస్యం: శాస్త్రవేత్తలు సైతం తేల్చలేని నిజం! #Shorts",
+            "hook": "తిరుమల ఆనంద నిలయం గర్భగుడిలో జరిగే ఈ అద్భుతం చూస్తే మీ ఒళ్ళు గగుర్పొడుస్తుంది!",
+            "lines": [
+                "తిరుమల శ్రీవారి మూలవిరాట్ విగ్రహం ఎల్లప్పుడూ నూట పది డిగ్రీల ఫారెన్‌హీట్ వేడితో ఉంటుంది!",
+                "స్వామివారి వీపుపై చెవి ఆనించి వింటే సముద్రపు ఘోష స్పష్టంగా వినిపిస్తుందని అర్చకులు చెబుతారు.",
+                "గర్భగుడిలోని పచ్చ కర్పూరం రాతి విగ్రహాలను సైతం కరిగించే శక్తి కలిగి ఉన్నా, స్వామివారి శిలకు ఏమీ కాదు.",
+                "శతాబ్దాలుగా శాస్త్రవేత్తలను సైతం ఆశ్చర్యపరుస్తున్న ఈ దివ్య రహస్యం..."
+            ]
+        },
+        "en": {
+            "title": "The Unexplained Mysteries Inside Tirupati Sanctum! #Shorts",
+            "hook": "The Shocking Mysterious Phenomenon Inside Tirupati Temple!",
+            "lines": [
+                "The sacred idol at Tirumala Tirupati naturally maintains a temperature of 110 degrees Fahrenheit!",
+                "If you press your ear gently behind the deity, devotees say you can clearly hear the roaring sound of ocean waves.",
+                "Special raw camphor that erodes solid granite has zero corrosive effect on this ancient sacred stone.",
+                "Centuries later, modern science still cannot explain how this divine phenomenon occurs, which is why..."
+            ]
+        }
+    },
+    {
+        "id": "brihadeeswara_temple_shadow",
+        "category": "trending_devotional",
+        "wiki_slug": "Brihadisvara_Temple",
+        "search_query": "Brihadisvara Temple Thanjavur tower",
+        "keywords": ["tanjore", "brihadeeswara", "chola", "temple", "shadow"],
+        "visual_key": "temple_mystery",
+        "te": {
+            "title": "తంజావూరు ఆలయ శిఖరం నీడ ఎందుకు పడదు? వెయ్యేళ్ల ఇంజనీరింగ్ అద్భుతం! #Shorts",
+            "hook": "వెయ్యేళ్ల క్రితం నిర్మించిన తంజావూరు బృహదీశ్వర ఆలయం నేటి సైన్స్‌కు విసురుతున్న సవాల్ ఏమిటో తెలుసా?",
+            "lines": [
+                "తంజావూరు బృహదీశ్వర ఆలయ గోపురం శిఖరంపై ఎనభై టన్నుల భారీ ఏకశిలా రాయి ఉంది!",
+                "మధ్యాహ్నం వేళ ఈ భారీ ఆలయ గోపురం నీడ నేలపై అస్సలు పడకపోవడం వెయ్యేళ్ల ఇంజనీరింగ్ అద్భుతం.",
+                "ఎలాంటి సిమెంట్ లేదా జిగురు లేకుండా కేవలం ఇంటర్‌లాకింగ్ రాళ్లతోనే భూకంపాలను తట్టుకుని నిలిచింది.",
+                "చోళ చక్రవర్తులు సాధించిన ఈ అసాధారణ ఆర్కిటెక్చర్ రహస్యం ఏమిటంటే..."
+            ]
+        },
+        "en": {
+            "title": "The 1,000-Year Engineering Secret Of Tanjore Temple! #Shorts",
+            "hook": "Why Tanjore Temple's Shadow Never Falls At Noon!",
+            "lines": [
+                "An eighty-ton single solid granite dome sits atop the grand Brihadisvara Temple tower!",
+                "At exact midday, the shadow of the main sanctuary tower never falls upon the ground.",
+                "Built one thousand years ago without any cement, its interlocking stones survived six massive earthquakes.",
+                "Historians still wonder how ancient Chola architects placed an 80-ton stone at 216 feet, which is why..."
             ]
         }
     },
@@ -248,20 +248,20 @@ CULTURAL_TREND_STORIES = [
         "keywords": ["solar", "storm", "sun", "space", "satellite"],
         "visual_key": "space_astronomy",
         "te": {
-            "title": "మీకు తెలుసా? భూమిని తాకే భారీ సౌర తుఫాను ఏం చేస్తుంది? #Shorts",
-            "hook": "మీకు తెలుసా? సూర్యుడి నుంచి దూసుకొచ్చే భారీ సౌర తుఫాను ప్రమాదం?",
+            "title": "భూమిని అంధకారంలోకి నెట్టే భారీ సౌర తుఫాను: అంతరిక్షంలో మొదలైన ముప్పు! #Shorts",
+            "hook": "సూర్యుడి నుంచి దూసుకొచ్చే ఒక్క భారీ సౌర తుఫాను భూమిపై మొత్తం ఇంటర్నెట్‌ను నాశనం చేయగలదా?",
             "lines": [
-                "మీకు తెలుసా? అంతరిక్షంలో భారీ సౌర తుఫాను ఏర్పడితే భూమిపై ఇంటర్నెట్ మరియు విద్యుత్ గ్రిడ్లు పూర్తిగా స్తంభించిపోతాయి!",
+                "అంతరిక్షంలో భారీ సౌర తుఫాను ఏర్పడితే భూమిపై ఇంటర్నెట్ మరియు విద్యుత్ గ్రిడ్లు పూర్తిగా స్తంభించిపోతాయి!",
                 "1859లో వచ్చిన క్యారింగ్టన్ ఈవెంట్ వల్ల టెలిగ్రాఫ్ వైర్లు స్వయంగా మంటల్లో కాలిపోయాయి.",
                 "నేటి డిజిటల్ యుగంలో అలాంటి సూపర్ సోలార్ తుఫాను వస్తే ఉపగ్రహాలు, జీపీఎస్ నెట్‌వర్క్‌లు ధ్వంసమవుతాయి.",
                 "శాస్త్రవేత్తలు సూర్యుడిలోని ప్రమాదకర సన్‌స్పాట్‌లను నిరంతరం గమనిస్తున్న కారణం ఇదే..."
             ]
         },
         "en": {
-            "title": "Did You Know A Massive Solar Storm Could Knock Out The Global Internet? #Shorts",
-            "hook": "Did You Know What Happens When A Super Solar Storm Hits Earth?",
+            "title": "The Terrifying Cosmic Storm That Could Destroy Global Internet! #Shorts",
+            "hook": "What Happens When A Super Solar Storm Hits Earth?",
             "lines": [
-                "Did you know a single massive solar flare from the Sun could instantly knock out Earth's entire power grid?",
+                "A single massive solar flare from the Sun could instantly knock out Earth's entire power grid!",
                 "In 1859, the Carrington Event caused telegraph wires to spark and burst into flames worldwide.",
                 "If an identical storm struck today, modern communication satellites and GPS systems would be fried.",
                 "Space scientists now monitor the Sun 24/7 to warn us before the next super flare arrives, because..."
@@ -276,20 +276,20 @@ CULTURAL_TREND_STORIES = [
         "keywords": ["ocean", "mariana", "deep", "sea", "creatures"],
         "visual_key": "nature_wonder",
         "te": {
-            "title": "మీకు తెలుసా? సముద్రపు అగాధంలో దాగివున్న భయంకర రహస్యాలు? #Shorts",
-            "hook": "మీకు తెలుసా? మరియానా ట్రెంచ్ లోతుల్లో జీవులు ఎలా బతుకుతున్నాయి?",
+            "title": "మరియానా ట్రెంచ్ లోతుల్లో దాగివున్న భయంకర రహస్యాలు: సముద్రపు అగాధం! #Shorts",
+            "hook": "ఎవరెస్ట్ శిఖరం మునిగిపోయే సముద్రపు లోతుల్లో వింత జీవులు ఎలా బతుకుతున్నాయో తెలుసా?",
             "lines": [
-                "మీకు తెలుసా? భూమిపై ఎవరెస్ట్ శిఖరాన్ని తలకిందులుగా ముంచినా మునిగిపోయేంత లోతైన ప్రదేశం మరియానా ట్రెంచ్!",
+                "భూమిపై ఎవరెస్ట్ శిఖరాన్ని తలకిందులుగా ముంచినా మునిగిపోయేంత లోతైన ప్రదేశం మరియానా ట్రెంచ్!",
                 "అక్కడ నీటి పీడనం మనిషిపై యాభై జంబో జెట్ విమానాలు పెట్టినంత తీవ్రంగా ఉంటుంది.",
                 "అంతటి భయంకరమైన ఒత్తిడి మరియు చీకటిలో కూడా వింతైన జీవులు స్వయంగా వెలుగుతూ జీవిస్తున్నాయి.",
                 "శాస్త్రవేత్తలు సముద్రపు అట్టడుగు భాగాన్ని ఇంకా ఎనభై శాతం అన్వేషించలేదు, అందుకే..."
             ]
         },
         "en": {
-            "title": "Did You Know What Truly Lives At The Bottom Of The Mariana Trench? #Shorts",
-            "hook": "Did You Know What Survives At The Deepest Point On Earth?",
+            "title": "The Terrifying Creatures Hidden Deep Inside The Mariana Trench! #Shorts",
+            "hook": "What Survives At The Deepest Abyss On Earth?",
             "lines": [
-                "Did you know the Mariana Trench is so deep that Mount Everest could easily sink into it with miles to spare?",
+                "The Mariana Trench is so deep that Mount Everest could easily sink into it with miles to spare!",
                 "The water pressure at the bottom is equivalent to fifty jumbo jet planes resting on a human body.",
                 "Yet in total darkness and crushing pressure, alien-like bioluminescent creatures thrive peacefully.",
                 "Over eighty percent of our planet's deep oceans remains completely unexplored, which is why..."
@@ -304,20 +304,20 @@ CULTURAL_TREND_STORIES = [
         "keywords": ["brain", "electricity", "neurons", "mind", "power"],
         "visual_key": "tech_ai",
         "te": {
-            "title": "మీకు తెలుసా? మన మెదడు విద్యుత్ బల్బును వెలిగించగలదని? #Shorts",
-            "hook": "మీకు తెలుసా? మీ తలలో ఉన్న మెదడు ఎంత అపారమైన శక్తి కలిగి ఉందో?",
+            "title": "మీ మెదడు విద్యుత్ బల్బును వెలిగించగలదా? మనిషి తలలోని అంతులేని శక్తి! #Shorts",
+            "hook": "మీ తలలోని మెదడు ప్రతిరోజూ ఎంత అపారమైన విద్యుత్ శక్తిని ఉత్పత్తి చేస్తుందో తెలిస్తే ఆశ్చర్యపోతారు!",
             "lines": [
-                "మీకు తెలుసా? మనం మేల్కొని ఉన్నప్పుడు మన మెదడు ఇరవై వాట్ల ఎల్ఈడీ బల్బును వెలిగించేంత విద్యుత్‌ను ఉత్పత్తి చేస్తుంది!",
+                "మనం మేల్కొని ఉన్నప్పుడు మన మెదడు ఇరవై వాట్ల ఎల్ఈడీ బల్బును వెలిగించేంత విద్యుత్‌ను ఉత్పత్తి చేస్తుంది!",
                 "మన మెదడులో దాదాపు ఎనభై ఆరు బిలియన్ల న్యూరాన్లు సమాచారాన్ని అత్యంత వేగంగా ఆలోచనలుగా మారుస్తాయి.",
                 "ప్రపంచంలోని అత్యుత్తమ సూపర్ కంప్యూటర్ కంటే వేగంగా పనిచేసే మెదడు ప్రతిరోజూ డెబ్భై వేల ఆలోచనలను సృష్టిస్తుంది.",
                 "ప్రకృతి సృష్టించిన ఈ అత్యంత సంక్లిష్టమైన అద్భుత అవయవం వెనుక ఉన్న పరమ రహస్యం ఏమిటంటే..."
             ]
         },
         "en": {
-            "title": "Did You Know Your Brain Can Power A Lightbulb? #Shorts",
-            "hook": "Did You Know The Staggering Electrical Power Of The Human Brain?",
+            "title": "The Staggering Electrical Power Hidden Inside Your Brain! #Shorts",
+            "hook": "The Staggering Electrical Power Of The Human Brain!",
             "lines": [
-                "Did you know while awake, your brain produces enough electrical energy to power a 20-watt lightbulb?",
+                "While awake, your brain produces enough electrical energy to power a 20-watt lightbulb!",
                 "With eighty-six billion firing neurons, it processes information faster than today's most powerful supercomputers.",
                 "Every single day, your subconscious mind generates over seventy thousand complex thoughts and sensory signals.",
                 "Scientists admit human consciousness remains the most mysterious puzzle in the universe, which is why..."

@@ -237,132 +237,146 @@ def generate_cinematic_thumbnail(
     is_shorts: bool = True
 ) -> str:
     """
-    Generate a high-converting, eye-catching YouTube thumbnail / cover image.
-    Features:
-    - High-contrast topic-matched photographic background with vignette darkening
-    - Glowing top brand crest: ✦ OMNIPULSE DAILY ✦
-    - Glassmorphic card container with category-accented outline
-    - Bold, readable title typography in native Telugu/Hindi/Latin with ZERO box glyphs
-    - Vibrant call-to-action badge: 🔴 WATCH NOW #SHORTS
+    Generate a high-converting, competitor-standard YouTube cover image / thumbnail:
+    - 100% topic-matched authentic 4K photographic background (zero motherboard fallback).
+    - Cinema-grade contrast & saturation boost.
+    - Subtle top and bottom dark gradient vignettes.
+    - Zero developer badges (NO 'OMNIPULSE DAILY', NO category pill, NO 'WATCH NOW #SHORTS').
+    - Giant, bold, 2-line explosive curiosity hook with heavy 8px black stroke.
     """
     width = 1080 if is_shorts else 1280
     height = 1920 if is_shorts else 720
 
-    # 1. Base image
+    # 1. Base image resolution & loading
     img = None
-    if isinstance(base_bg, str) and os.path.exists(base_bg):
-        try:
-            img = Image.open(base_bg).convert("RGB").resize((width, height), Image.Resampling.LANCZOS)
-        except Exception:
-            img = None
-    elif isinstance(base_bg, Image.Image):
-        img = base_bg.copy().resize((width, height), Image.Resampling.LANCZOS)
+    target_bg = base_bg
+    if isinstance(target_bg, (list, tuple)) and len(target_bg) > 0:
+        target_bg = target_bg[0]
 
-    if img is None:
+    if isinstance(target_bg, str):
+        if target_bg.startswith("http://") or target_bg.startswith("https://"):
+            try:
+                import urllib.request
+                import io
+                headers = {"User-Agent": "OmniPulsePipeline/2.0 (admin@omnipulse.org)"}
+                req = urllib.request.Request(target_bg, headers=headers)
+                with urllib.request.urlopen(req, timeout=12) as resp:
+                    img_data = resp.read()
+                    img = Image.open(io.BytesIO(img_data)).convert("RGB")
+            except Exception as e:
+                logger.warning(f"Failed to fetch thumbnail base from URL: {e}")
+                img = None
+        elif os.path.exists(target_bg):
+            try:
+                img = Image.open(target_bg).convert("RGB")
+            except Exception:
+                img = None
+    elif isinstance(target_bg, Image.Image):
+        img = target_bg.copy()
+
+    # Crop & scale to exact target aspect ratio with LANCZOS
+    if img is not None:
+        tw, th = width, height
+        target_ratio = tw / th
+        w, h = img.size
+        curr_ratio = w / h
+        if curr_ratio > target_ratio:
+            new_w = int(h * target_ratio)
+            offset = (w - new_w) // 2
+            img = img.crop((offset, 0, offset + new_w, h))
+        else:
+            new_h = int(w / target_ratio)
+            offset = (h - new_h) // 2
+            img = img.crop((0, offset, w, offset + new_h))
+        img = img.resize((tw, th), Image.Resampling.LANCZOS)
+    else:
         img = _fetch_background_image(category, width, height, 0)
-    if img is None:
-        palette = _get_category_palette(category)
-        img = Image.new("RGB", (width, height), color=palette["bg"])
+        if img is None:
+            palette = _get_category_palette(category)
+            img = Image.new("RGB", (width, height), color=palette["bg"])
 
-    # Enhance vividness
-    img = ImageEnhance.Contrast(img).enhance(1.15)
-    img = ImageEnhance.Color(img).enhance(1.20)
-    palette = _get_category_palette(category)
-    accent = palette.get("accent", (255, 200, 40))
+    # Enhance vividness & cinema contrast
+    img = ImageEnhance.Contrast(img).enhance(1.25)
+    img = ImageEnhance.Color(img).enhance(1.35)
 
-    # Dark gradient overlays for high text contrast
+    # Dark gradient overlays for high text contrast (Competitor standard)
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     d_overlay = ImageDraw.Draw(overlay)
 
-    # Top gradient
-    top_h = int(height * 0.22)
+    # Top gradient for text legibility
+    top_h = int(height * 0.32)
     for y in range(top_h):
         alpha = int(180 * (1 - y / top_h))
-        d_overlay.line([(0, y), (width, y)], fill=(8, 10, 18, alpha))
+        d_overlay.line([(0, y), (width, y)], fill=(4, 6, 12, alpha))
 
-    # Center-bottom dark vignette for title card readability
-    mid_y = int(height * 0.38)
+    # Bottom subtle vignette
+    mid_y = int(height * 0.65)
     for y in range(mid_y, height):
         progress = (y - mid_y) / (height - mid_y)
-        alpha = int(220 * min(1.0, progress * 1.3))
-        d_overlay.line([(0, y), (width, y)], fill=(6, 8, 16, alpha))
+        alpha = int(160 * min(1.0, progress * 1.2))
+        d_overlay.line([(0, y), (width, y)], fill=(4, 6, 12, alpha))
 
     combined = Image.alpha_composite(img.convert("RGBA"), overlay)
     draw = ImageDraw.Draw(combined, "RGBA")
     cx = width // 2
 
-    # Brand header pill
-    font_brand = get_font(int(width * (0.038 if is_shorts else 0.026)), text="OMNIPULSE DAILY")
-    brand_text = "OMNIPULSE DAILY"
-    btw = draw.textlength(brand_text, font=font_brand)
-    b_y = int(height * (0.05 if is_shorts else 0.04))
-    draw.rounded_rectangle(
-        [cx - btw / 2 - 32, b_y - 10, cx + btw / 2 + 32, b_y + font_brand.size + 14],
-        radius=22,
-        fill=(12, 14, 24, 220),
-        outline=(*accent, 255),
-        width=3
-    )
-    # Left and right golden geometric diamonds (vector, zero font box risk)
-    mid_brand_y = b_y + font_brand.size // 2
-    draw.polygon([(cx - btw / 2 - 20, mid_brand_y), (cx - btw / 2 - 14, mid_brand_y - 6), (cx - btw / 2 - 8, mid_brand_y), (cx - btw / 2 - 14, mid_brand_y + 6)], fill=accent)
-    draw.polygon([(cx + btw / 2 + 8, mid_brand_y), (cx + btw / 2 + 14, mid_brand_y - 6), (cx + btw / 2 + 20, mid_brand_y), (cx + btw / 2 + 14, mid_brand_y + 6)], fill=accent)
-    draw.text((cx - btw / 2, b_y), brand_text, fill=accent, font=font_brand)
+    # Clean & format explosive curiosity hook text
+    clean_t = re.sub(r'#\w+', '', title).strip()
+    clean_t = re.sub(r'\s+', ' ', clean_t)
+    # Split title if contains colon, question mark, or dash for 2-line impact
+    lines = []
+    if ":" in clean_t:
+        parts = clean_t.split(":", 1)
+        lines = [parts[0].strip(), parts[1].strip()]
+    elif "?" in clean_t and len(clean_t) > 25:
+        parts = clean_t.split("?", 1)
+        lines = [parts[0].strip() + "?", parts[1].strip()] if parts[1].strip() else [parts[0].strip() + "?"]
+    else:
+        words = clean_t.split()
+        if len(words) > 4:
+            mid = len(words) // 2
+            lines = [" ".join(words[:mid]), " ".join(words[mid:])]
+        else:
+            lines = [clean_t]
 
-    # Category Badge Pill
-    cat_badge = category.upper()
-    font_badge = get_font(int(width * (0.032 if is_shorts else 0.022)), text=cat_badge)
-    cbw = draw.textlength(cat_badge, font=font_badge)
-    badge_y = b_y + font_brand.size + 24
-    draw.rounded_rectangle(
-        [cx - cbw / 2 - 22, badge_y - 6, cx + cbw / 2 + 22, badge_y + font_badge.size + 8],
-        radius=14,
-        fill=(220, 25, 25, 230),
-        outline=(255, 255, 255, 200),
-        width=2
-    )
-    draw.text((cx - cbw / 2, badge_y), cat_badge, fill=(255, 255, 255, 255), font=font_badge)
+    lines = [ln for ln in lines if ln][:2]
 
-    # Main Headline (Big, Bold, Punchy at Upper Third)
-    clean_title = re.sub(r'#\w+', '', title).strip()
-    clean_title = re.sub(r'\s+', ' ', clean_title)
-    font_title = get_font(int(width * (0.068 if is_shorts else 0.054)), text=clean_title)
-    max_w = width - int(width * 0.14)
-    wrapped = _wrap_text(draw, clean_title, font_title, max_w)
-    wrapped = wrapped[:3]
-    line_h = int(font_title.size * 1.34)
-    start_y = badge_y + font_badge.size + 24
+    # Render giant competitor-style text (Upper-third safe zone with boundary check)
+    max_text_w = width - 160
+    font_size = int(width * (0.072 if is_shorts else 0.054))
+    font_hook = get_font(font_size, text=" ".join(lines))
 
-    # High-impact thumbnail text floating over cinematic background
-    for i, wl in enumerate(wrapped):
-        dw = draw.textlength(wl, font=font_title)
+    # Auto-scale font down if any line exceeds safe width
+    for _ in range(5):
+        max_line_len = max(draw.textlength(l, font=font_hook) for l in lines)
+        if max_line_len > max_text_w:
+            font_size = int(font_size * 0.90)
+            font_hook = get_font(font_size, text=" ".join(lines))
+        else:
+            break
+
+    line_h = int(font_hook.size * 1.38)
+    start_y = int(height * (0.10 if is_shorts else 0.16))
+
+    for i, line_str in enumerate(lines):
+        dw = draw.textlength(line_str, font=font_hook)
         tx = cx - dw / 2
         ty = start_y + i * line_h
-        fill_col = (255, 235, 70, 255) if i == 0 else (255, 255, 255, 255)
+        fill_col = (255, 235, 60, 255) if i == 0 else (255, 255, 255, 255)
+        # Heavy 8px solid outline for maximum contrast on phone screens
         draw.text(
-            (tx, ty), wl,
+            (tx, ty), line_str,
             fill=fill_col,
-            font=font_title,
-            stroke_width=6,
-            stroke_fill=(0, 0, 0, 250)
+            font=font_hook,
+            stroke_width=8,
+            stroke_fill=(0, 0, 0, 255)
         )
-
-    # Bottom CTA Badge
-    font_cta = get_font(int(width * (0.040 if is_shorts else 0.028)), text="WATCH NOW #SHORTS")
-    cta_text = "WATCH NOW #SHORTS" if is_shorts else "WATCH FULL VIDEO"
-    ctw = draw.textlength(cta_text, font=font_cta)
-    cta_y = int(height * (0.84 if is_shorts else 0.82))
-    draw.rounded_rectangle(
-        [cx - ctw / 2 - 30, cta_y - 12, cx + ctw / 2 + 30, cta_y + font_cta.size + 16],
-        radius=25,
-        fill=(225, 25, 25, 240),
-        outline=(255, 255, 255, 220),
-        width=2
-    )
-    draw.text((cx - ctw / 2, cta_y), cta_text, fill=(255, 255, 255, 255), font=font_cta)
 
     out_file = output_path or os.path.join(CACHE_DIR, f"thumb_{int(datetime.now().timestamp())}.jpg")
     os.makedirs(os.path.dirname(out_file), exist_ok=True)
+    combined.convert("RGB").save(out_file, "JPEG", quality=95)
+    logger.info(f"✓ High-converting competitor-grade cover created: {out_file}")
+    return out_file
     combined.convert("RGB").save(out_file, "JPEG", quality=95)
     logger.info(f"✓ High-converting cinematic thumbnail created: {out_file}")
     return out_file

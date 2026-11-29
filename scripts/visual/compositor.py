@@ -106,32 +106,33 @@ def render_pro_short(
 
     logger.info(f"Assembling Pro Short: '{title}' [{category}] (Duration: {total_dur:.1f}s)")
 
-    # 2. Mix speech with ambient BGM
-    mixed_audio_path = os.path.join(work_dir, "audio_mixed.mp3")
-    mix_speech_and_bgm(speech_path, mixed_audio_path, category=category, bgm_volume=0.08)
+    # 2. Generate high-velocity scene pacing and calculate transition timestamps for SFX sync
+    crossfade_dur = 0.30
+    num_scenes = max(8, int(total_dur / 1.95))
+    scene_dur = round((total_dur + (num_scenes - 1) * crossfade_dur) / num_scenes, 2)
+    sfx_cues = [round((idx + 1) * (scene_dur - crossfade_dur), 2) for idx in range(num_scenes - 1)]
 
-    # 3. Compile kinetic .ass subtitles
+    # 3. Mix speech with ambient BGM and cinematic SFX (sub-bass boom + whoosh transitions)
+    mixed_audio_path = os.path.join(work_dir, "audio_mixed.mp3")
+    mix_speech_and_bgm(speech_path, mixed_audio_path, category=category, bgm_volume=0.08, sfx_cues=sfx_cues)
+
+    # 4. Compile bouncy kinetic .ass subtitles
     ass_path = os.path.join(work_dir, "kinetic_subtitles.ass")
     build_kinetic_ass(word_timings, ass_path, font_name="Nirmala UI", font_size=64, words_per_cue=2)
 
-    # 4. Generate high-velocity visual scene clips (2.5s rapid cuts with crossfades)
-    crossfade_dur = 0.35
-    num_scenes = max(6, int(total_dur / 2.6))
-    scene_dur = round((total_dur + (num_scenes - 1) * crossfade_dur) / num_scenes, 2)
+    # 5. Generate high-velocity visual scene clips (alternating camera motions)
     scene_clips = []
-
-    # Pure cinematic visual scenes (no static Pillow text overlay blocking the video)
     for idx in range(num_scenes):
         scene_clip_path = os.path.join(work_dir, f"scene_{idx:03d}.mp4")
         photo_path = _get_category_photo(category, idx, work_dir, visual_urls=visual_urls)
-        create_ken_burns_clip(photo_path, scene_dur, scene_clip_path, zoom_in=(idx % 2 == 0))
+        create_ken_burns_clip(photo_path, scene_dur, scene_clip_path, motion_type=idx % 3)
         scene_clips.append(scene_clip_path)
 
-    # 5. Stitch visual scenes with crossfades
+    # 6. Stitch visual scenes with crossfades
     motion_video_path = os.path.join(work_dir, "motion_track.mp4")
     concatenate_scenes_with_crossfade(scene_clips, motion_video_path, crossfade_dur=crossfade_dur, clip_dur=scene_dur)
 
-    # 6. Final Compositor: Burn kinetic .ass subtitles directly onto motion track with mixed audio
+    # 7. Final Compositor: Burn kinetic .ass subtitles directly onto motion track with mixed audio
     # Fix Windows backslash path escaping for FFmpeg subtitle filter
     ass_escaped = ass_path.replace("\\", "/").replace(":", "\\:")
     cmd_final = [

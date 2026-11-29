@@ -63,40 +63,78 @@ def mix_speech_and_bgm(
     speech_path: str,
     output_path: str,
     category: str = "default",
-    bgm_volume: float = 0.08
+    bgm_volume: float = 0.08,
+    sfx_cues: list[float] | None = None
 ) -> str:
     """
-    Mix speech audio with category ambient background music.
-    Speech is normalized with volume boost and dynamic compression;
-    BGM is ducked at -22dB to -24dB.
+    Mix speech audio with category ambient background music and cinematic SFX:
+    - Speech is normalized with volume boost and dynamic compression.
+    - BGM is ducked at -22dB to -24dB.
+    - Deep sub-bass boom impact hits at 0.0s on the opening hook.
+    - Smooth cinematic whooshes hit at each scene cut timestamp.
     """
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
-    bgm_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "audio", "bgm")
+    audio_base = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "audio")
+    bgm_dir = os.path.join(audio_base, "bgm")
+    sfx_dir = os.path.join(audio_base, "sfx")
     cat_bgm_file = os.path.join(bgm_dir, f"bgm_{category.lower()}.mp3")
+    boom_file = os.path.join(sfx_dir, "boom.mp3")
+    whoosh_file = os.path.join(sfx_dir, "whoosh.mp3")
 
     # If user provided a custom BGM in assets/audio/bgm/, use it. Otherwise, auto-generate ambient pad.
     if not os.path.exists(cat_bgm_file):
         _ensure_ambient_bgm(category, cat_bgm_file, duration=90.0)
 
-    if not os.path.exists(cat_bgm_file):
-        # Fallback to speech only
-        import shutil
-        shutil.copy(speech_path, output_path)
-        return output_path
+    # Prepare inputs and filter graph
+    cmd = [FFMPEG, "-y", "-i", speech_path]
+    inputs_count = 1
 
-    # Mix speech (boosted, normalized) + ducked BGM
-    cmd = [
-        FFMPEG, "-y",
-        "-i", speech_path,
-        "-stream_loop", "-1", "-i", cat_bgm_file,
-        "-filter_complex",
-        f"[0:a]volume=1.5,alimiter=limit=0.95[voice];"
-        f"[1:a]volume={bgm_volume:.3f},lowpass=f=2500[bgm];"
-        f"[voice][bgm]amix=inputs=2:duration=first:normalize=0[aout]",
+    has_bgm = os.path.exists(cat_bgm_file)
+    if has_bgm:
+        cmd.extend(["-stream_loop", "-1", "-i", cat_bgm_file])
+        bgm_idx = inputs_count
+        inputs_count += 1
+
+    has_boom = os.path.exists(boom_file)
+    if has_boom:
+        cmd.extend(["-i", boom_file])
+        boom_idx = inputs_count
+        inputs_count += 1
+
+    has_whoosh = os.path.exists(whoosh_file) and bool(sfx_cues)
+    if has_whoosh:
+        cmd.extend(["-i", whoosh_file])
+        whoosh_idx = inputs_count
+        inputs_count += 1
+
+    # Build filter complex
+    filter_parts = ["[0:a]volume=1.55,alimiter=limit=0.96[voice];"]
+    mix_elements = ["[voice]"]
+
+    if has_bgm:
+        filter_parts.append(f"[{bgm_idx}:a]volume={bgm_volume:.3f},lowpass=f=2500[bgm];")
+        mix_elements.append("[bgm]")
+
+    if has_boom:
+        filter_parts.append(f"[{boom_idx}:a]adelay=0|0,volume=1.25[boom];")
+        mix_elements.append("[boom]")
+
+    if has_whoosh and sfx_cues:
+        for idx, cue_t in enumerate(sfx_cues[:12]):
+            delay_ms = int(max(0.1, cue_t) * 1000)
+            filter_parts.append(f"[{whoosh_idx}:a]adelay={delay_ms}|{delay_ms},volume=0.95[w{idx}];")
+            mix_elements.append(f"[w{idx}]")
+
+    mix_str = "".join(mix_elements)
+    filter_parts.append(f"{mix_str}amix=inputs={len(mix_elements)}:duration=first:normalize=0[aout]")
+
+    cmd.extend([
+        "-filter_complex", "".join(filter_parts),
         "-map", "[aout]",
         "-c:a", "libmp3lame", "-b:a", "192k",
         output_path
-    ]
+    ])
+
     proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if proc.returncode != 0:
         logger.error(f"Audio mix failed: {proc.stderr.decode()[-300:]}")
@@ -104,5 +142,5 @@ def mix_speech_and_bgm(
         shutil.copy(speech_path, output_path)
         return output_path
 
-    logger.info(f"Mixed speech with ambient BGM ({category}) -> {output_path}")
+    logger.info(f"Mixed speech with ambient BGM and cinematic SFX ({len(mix_elements)} layers) -> {output_path}")
     return output_path
