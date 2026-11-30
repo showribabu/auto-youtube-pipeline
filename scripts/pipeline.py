@@ -108,6 +108,16 @@ def run_category(category: str, dry_run: bool = False, lang: str = "en") -> dict
     if is_shorts and "#Shorts" not in title:
         title = f"{title[:88]} #Shorts"
 
+    # Pre-render deduplication safeguard: guarantee Gate 1 compliance
+    from content.dedup import is_topic_duplicate
+    if is_topic_duplicate(clean_title(title), recent_titles):
+        logger.warning(f"Topic '{title}' matched recent uploads! Automatically seeking fresh vault story...")
+        content = get_trending_story(category, lang=lang, recent_titles=recent_titles)
+        raw_title = content["title"]
+        title = clean_title(raw_title)
+        if is_shorts and "#Shorts" not in title:
+            title = f"{title[:88]} #Shorts"
+
     script       = content["full_script"]
     script_lines = content["script_lines"]
     tags         = list(content.get("tags", []))
