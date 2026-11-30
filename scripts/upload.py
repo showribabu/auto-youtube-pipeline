@@ -119,6 +119,7 @@ def upload_video(
     category_id: str = "28",
     privacy_status: str = "public",
     thumbnail_path: str | None = None,
+    default_language: str | None = None,
 ) -> str | None:
     """Uploads a video to YouTube with automatic retry, exponential backoff, and quota awareness."""
     max_attempts = max(1, MAX_RETRIES)
@@ -127,13 +128,18 @@ def upload_video(
         try:
             creds = _load_creds()
             service = build("youtube", "v3", credentials=creds)
+            snippet = {
+                "title": title[:100],
+                "description": description[:5000],
+                "tags": tags[:30],
+                "categoryId": category_id,
+            }
+            if default_language:
+                snippet["defaultLanguage"] = default_language
+                snippet["defaultAudioLanguage"] = default_language
+
             body = {
-                "snippet": {
-                    "title": title[:100],
-                    "description": description[:5000],
-                    "tags": tags[:30],
-                    "categoryId": category_id,
-                },
+                "snippet": snippet,
                 "status": {
                     "privacyStatus": privacy_status,
                     "selfDeclaredMadeForKids": False,

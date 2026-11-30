@@ -204,7 +204,29 @@ def run_category(category: str, dry_run: bool = False, lang: str = "en") -> dict
     video_id = None
     if not dry_run:
         try:
-            video_id = upload_video(output_path, title, description, tags)
+            # Map vertical to optimal YouTube genre ID for algorithm matching
+            CATEGORY_YT_MAPPING = {
+                "trending_devotional": "22",  # People & Blogs (Cultural/Devotional)
+                "devotional": "22",
+                "history": "27",              # Education (Historical Documentaries)
+                "trending_facts": "27",       # Education (Curiosity & Wonders)
+                "facts": "27",
+                "trending_news": "28",        # Science & Technology (Space/AI)
+                "news": "25",                 # News & Politics
+                "kids": "24",                 # Entertainment
+                "books": "27",                # Education
+            }
+            yt_category_id = CATEGORY_YT_MAPPING.get(category.lower(), "27")
+
+            video_id = upload_video(
+                video_path=output_path,
+                title=title,
+                description=description,
+                tags=tags,
+                category_id=yt_category_id,
+                thumbnail_path=thumbnail_path,
+                default_language=lang,
+            )
             if video_id and video_id != "QUOTA_EXCEEDED":
                 if thumbnail_path:
                     set_thumbnail(video_id, thumbnail_path)
