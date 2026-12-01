@@ -367,5 +367,14 @@
     "video_id": "caqaSYc4IOs",
     "video_path": "/home/runner/work/auto-youtube-pipeline/auto-youtube-pipeline/output/trending_devotional_te/20261201_015400_800_Shorts_te.mp4",
     "dry_run": false
+  },
+  {
+    "date": "2026-12-01",
+    "category": "trending_facts",
+    "lang": "te",
+    "title": "\u0c2c\u0c46\u0c30\u0c4d\u0c2e\u0c41\u0c21\u0c3e \u0c1f\u0c4d\u0c30\u0c2f\u0c3e\u0c02\u0c17\u0c3f\u0c32\u0c4d \u0c05\u0c38\u0c32\u0c41 \u0c28\u0c3f\u0c1c\u0c02: \u0c35\u0c3f\u0c2e\u0c3e\u0c28\u0c3e\u0c32\u0c41, \u0c13\u0c21\u0c32\u0c41 \u0c2e\u0c3e\u0c2f\u0c2e\u0c35\u0c21\u0c02 \u0c35\u0c46\u0c28\u0c41\u0c15 \u0c09\u0c28\u0c4d\u0c28 \u0c38\u0c48\u0c02\u0c1f\u0c3f\u0c2b\u0c3f\u0c15\u0c4d \u0c28\u0c3f\u0c1c\u0c02! #Shorts",
+    "video_id": "EGDUE1eotFA",
+    "video_path": "/home/runner/work/auto-youtube-pipeline/auto-youtube-pipeline/output/trending_facts_te/20261201_055559_Shorts_te.mp4",
+    "dry_run": false
   }
 ]
