@@ -83,7 +83,7 @@ CULTURAL_TREND_STORIES = [
         "id": "ramappa_floating_bricks",
         "category": "trending_devotional",
         "wiki_slug": "Ramappa_Temple",
-        "search_query": "Ramappa Temple Warangal floating bricks",
+        "search_query": "Ramappa Temple Palampet Kakatiya",
         "keywords": ["ramappa", "warangal", "kakatiya", "floating", "bricks", "unesco"],
         "visual_key": "temple_mystery",
         "te": {
@@ -341,7 +341,7 @@ CULTURAL_TREND_STORIES = [
         "keywords": ["james webb", "space", "galaxy", "telescope", "nasa", "big bang"],
         "visual_key": "space_astronomy",
         "te": {
-            "title": "జేమ్స్ వెబ్ టెలిస్కోప్ సంచలనం: బిగ్ బ్యాంగ్ సిద్ధాంతాన్ని తలకిందులు చేసిన కొత్త గెలాక్సీలు! #Shorts",
+            "title": "జేమ్స్ వెబ్ టెలిస్కోప్ సంచలనం: బిగ్ బ్యాంగ్ సిద్ధాంతాన్ని తలకిందులు చేసిన కొత్త గెలాక్సీ #Shorts",
             "hook": "జేమ్స్ వెబ్ స్పేస్ టెలిస్కోప్ విశ్వం అంచుల్లో చూసిన దృశ్యాలు శాస్త్రవేత్తలనే భయపెడుతున్నాయా?",
             "lines": [
                 "విశ్వం పుట్టిన కొద్ది కాలానికే అసాధ్యమైన రీతిలో భారీ గెలాక్సీలు ఉన్నట్లు జేమ్స్ వెబ్ టెలిస్కోప్ గుర్తించింది!",
@@ -453,7 +453,7 @@ CULTURAL_TREND_STORIES = [
         "keywords": ["ai", "superintelligence", "singularity", "robotics", "neural network"],
         "visual_key": "tech_ai",
         "te": {
-            "title": "మనిషి కంటే తెలివైన ఏఐ వచ్చేస్తోంది: శాస్త్రవేత్తలు హెచ్చరిస్తున్న ఆర్టిఫిషియల్ సింగులారిటీ! #Shorts",
+            "title": "మనిషిని మించే ఏఐ వస్తోంది: శాస్త్రవేత్తలను భయపెట్టే సింగులారిటీ! #Shorts",
             "hook": "ఆర్టిఫిషియల్ ఇంటెలిజెన్స్ స్వయంగా ఆలోచించడం మొదలుపెడితే మానవ జాతి భవిష్యత్తు ఏమవుతుందో తెలుసా?",
             "lines": [
                 "ఆర్టిఫిషియల్ జనరల్ ఇంటెలిజెన్స్ రాబోయే కొద్ది సంవత్సరాల్లోనే మనిషి మేధస్సును అధిగమించబోతోంది!",
@@ -816,58 +816,77 @@ CULTURAL_TREND_STORIES = [
 ]
 
 
-def fetch_topic_visuals(query: str | None = None, slug: str | None = None, limit: int = 5) -> list[str]:
+def _search_wikimedia_commons(query: str, images: list[str], limit: int) -> None:
+    """Query Wikimedia Commons for high-resolution authentic photographs (>= 800x600)."""
+    url = f"https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch={urllib.parse.quote(query)}&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|mime|width|height&format=json"
+    headers = {"User-Agent": "OmniPulsePipeline/2.0 (https://github.com/showribabu/auto-youtube-pipeline; admin@omnipulse.org)"}
+    skip_words = [
+        "map", "icon", "flag", "plan", "diagram", "logo", "board", "coin", "stamp",
+        "inscription", "plaque", "sign", "chart", "coat_of_arms", "seal", "blueprint",
+        "emblem", "stub", "poster", "text", "ticket"
+    ]
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode())
+            pages = data.get("query", {}).get("pages", {})
+            for _pid, page in sorted(pages.items(), key=lambda x: x[1].get("index", 99)):
+                ii = page.get("imageinfo", [])
+                if not ii:
+                    continue
+                u = ii[0].get("url", "")
+                mime = ii[0].get("mime", "")
+                w = ii[0].get("width", 0)
+                h = ii[0].get("height", 0)
+                path = urllib.parse.urlparse(u).path.lower()
+                if mime in ["image/jpeg", "image/png"] and not path.endswith(".svg.png"):
+                    if not any(x in path for x in skip_words):
+                        if w >= 800 and h >= 600:
+                            if u not in images:
+                                images.append(u)
+                                if len(images) >= limit:
+                                    break
+    except Exception as e:
+        logger.warning(f"Wikimedia Commons search failed for '{query}': {e}")
+
+
+def fetch_topic_visuals(query: str | None = None, slug: str | None = None, limit: int = 10) -> list[str]:
     """
     Dynamically extract authentic, high-resolution photographs directly matching the exact topic.
     Sources:
-    1. Wikimedia Commons Search API (full original resolution photographs)
-    2. Wikipedia REST API media-list (article media)
-    Filters out SVG maps, diagrams, coins, flags, and logos.
+    1. Wikimedia Commons Search API (primary specific query + broader topic query)
+    2. Wikipedia REST API media-list (strictly filtering out low-res thumbnails < 800px)
     """
     images = []
 
     # 1. Wikimedia Commons full-res search
     if query:
-        url = f"https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch={urllib.parse.quote(query)}&gsrnamespace=6&gsrlimit=25&prop=imageinfo&iiprop=url|mime|width|height&format=json"
-        headers = {"User-Agent": "OmniPulsePipeline/2.0 (admin@omnipulse.org)"}
-        try:
-            req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                data = json.loads(resp.read().decode())
-                pages = data.get("query", {}).get("pages", {})
-                for pid, page in sorted(pages.items(), key=lambda x: x[1].get("index", 99)):
-                    ii = page.get("imageinfo", [])
-                    if ii:
-                        u = ii[0].get("url", "")
-                        mime = ii[0].get("mime", "")
-                        w = ii[0].get("width", 0)
-                        h = ii[0].get("height", 0)
-                        path = urllib.parse.urlparse(u).path.lower()
-                        if mime in ["image/jpeg", "image/png"] and not path.endswith(".svg.png"):
-                            if not any(x in path for x in ["map", "icon", "flag", "plan", "diagram", "logo", "board", "coin", "stamp"]):
-                                if w >= 1000 or h >= 1000 or w == 0:
-                                    if u not in images:
-                                        images.append(u)
-                                        if len(images) >= limit:
-                                            break
-        except Exception as e:
-            logger.warning(f"Wikimedia Commons search failed for '{query}': {e}")
+        _search_wikimedia_commons(query, images, limit)
+        # Broader query fallback (first 2-3 keywords) to harvest 8-10 distinct high-res angles
+        if len(images) < limit:
+            words = query.split()
+            if len(words) > 2:
+                _search_wikimedia_commons(" ".join(words[:3]), images, limit)
 
-    # 2. Wikipedia REST API fallback
+    # 2. Wikipedia REST API fallback (skip low-res <800px thumbnails)
     if len(images) < limit and slug:
         url = f"https://en.wikipedia.org/api/rest_v1/page/media-list/{urllib.parse.quote(slug)}"
-        headers = {"User-Agent": "OmniPulsePipeline/2.0 (admin@omnipulse.org)"}
+        headers = {"User-Agent": "OmniPulsePipeline/2.0 (https://github.com/showribabu/auto-youtube-pipeline; admin@omnipulse.org)"}
         try:
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=10) as resp:
                 data = json.loads(resp.read().decode())
                 for it in data.get("items", []):
                     title = it.get("title", "").lower()
-                    if title.endswith(".svg") or any(x in title for x in ["map", "flag", "icon", "logo", "coin"]):
+                    if title.endswith(".svg") or any(x in title for x in ["map", "flag", "icon", "logo", "coin", "inscription", "plaque"]):
                         continue
                     srcset = it.get("srcset", [])
                     if srcset:
                         src = srcset[-1].get("src", "")
+                        # Skip small thumbnails (< 800px width) that look blurry when cropped to 9:16
+                        m_px = re.search(r"/(\d+)px-", src)
+                        if m_px and int(m_px.group(1)) < 800:
+                            continue
                         path = urllib.parse.urlparse(src).path.lower()
                         if path.endswith((".jpg", ".jpeg", ".png")) and not path.endswith(".svg.png"):
                             full_url = "https:" + src if src.startswith("//") else src
@@ -962,8 +981,8 @@ def get_trending_story(category: str, lang: str = "en", recent_titles: set[str] 
     candidates = []
     for s in CULTURAL_TREND_STORIES:
         if s["category"] == target_category and lang in s:
-            story_title = s[lang]["title"]
-            if not is_topic_duplicate(clean_title(story_title), recent_titles):
+            story_title = clean_title(s[lang]["title"])
+            if not is_topic_duplicate(story_title, recent_titles) and not is_topic_duplicate(story_title[:88], recent_titles):
                 candidates.append(s)
 
     # 2. Vault-wide fallback: if all stories in this category are exhausted, search ALL other categories
@@ -972,8 +991,8 @@ def get_trending_story(category: str, lang: str = "en", recent_titles: set[str] 
         logger.warning(f"All trending stories in '{target_category}' were used recently! Searching entire vault for an unposted story...")
         for s in CULTURAL_TREND_STORIES:
             if lang in s:
-                story_title = s[lang]["title"]
-                if not is_topic_duplicate(clean_title(story_title), recent_titles):
+                story_title = clean_title(s[lang]["title"])
+                if not is_topic_duplicate(story_title, recent_titles) and not is_topic_duplicate(story_title[:88], recent_titles):
                     candidates.append(s)
 
     # 3. Ultimate safeguard: if all 30+ stories across all categories were somehow published in 60 days,
@@ -992,13 +1011,13 @@ def get_trending_story(category: str, lang: str = "en", recent_titles: set[str] 
 
     story_lang_data = selected[lang]
 
-    # Dynamically harvest authentic topic photos matching this exact subject
+    # Dynamically harvest authentic topic photos matching this exact subject (up to 10 distinct high-res angles)
     query = selected.get("search_query")
     slug = selected.get("wiki_slug")
-    visual_urls = fetch_topic_visuals(query=query, slug=slug, limit=6)
+    visual_urls = fetch_topic_visuals(query=query, slug=slug, limit=10)
 
-    # Fallback to curated category visuals only if network fetch yielded nothing
-    if len(visual_urls) < 3:
+    # Fallback to curated category visuals only if network fetch yielded too few images
+    if len(visual_urls) < 4:
         logger.warning(f"Dynamic fetch yielded only {len(visual_urls)} images, augmenting from curated fallback.")
         fallback = CURATED_TREND_VISUALS.get(selected.get("visual_key", "temple_mystery"), CURATED_TREND_VISUALS["temple_fire"])
         for u in fallback:
@@ -1008,10 +1027,19 @@ def get_trending_story(category: str, lang: str = "en", recent_titles: set[str] 
     base_title = clean_title(story_lang_data["title"])
     title = f"{base_title}{title_suffix}"
     hook = story_lang_data["hook"]
-    lines = story_lang_data["lines"]
-    full_script = " ".join(lines)
+    raw_lines = list(story_lang_data["lines"])
+    # Polish trailing incomplete filler endings ('...ఎందుకంటే...') into punchy complete closers
+    lines = []
+    for idx_l, ln in enumerate(raw_lines):
+        if idx_l == len(raw_lines) - 1:
+            ln = re.sub(r",?\s*(?:ఎందుకంటే|అందుకే|because|which is why)\.\.\.$", "!", ln, flags=re.IGNORECASE)
+        lines.append(ln)
 
-    hashtags = "#Shorts #Trending #Viral #Knowledge #Tirupati #Tirumala #DailyWisdom" if "devotional" in target_category else "#Shorts #Trending #Viral #History #Science #DidYouKnow"
+    # Speak the high-voltage curiosity hook FIRST inside the video narration (0-3s retention!)
+    spoken_lines = [hook] + lines if hook and hook not in lines[0] else lines
+    full_script = " ".join(spoken_lines)
+
+    hashtags = "#Shorts #Trending #Viral #Devotional #Temples #Mystery #DailyWisdom" if "devotional" in target_category else "#Shorts #Trending #Viral #History #Science #DidYouKnow"
 
     logger.info(f"Selected Trending Short: '{title}' [{lang}] (Visuals: {len(visual_urls)} topic-matched images)")
 

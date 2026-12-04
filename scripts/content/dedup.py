@@ -72,8 +72,17 @@ def load_recent_titles(ledger_path: str, days: int = 60) -> set[str]:
 
 
 def is_topic_duplicate(title: str, recent_titles: set[str]) -> bool:
-    """Check if normalized title matches any recent upload."""
+    """Check if normalized title matches (exact or long prefix) any recent upload."""
     if not title or not recent_titles:
         return False
     norm = normalize_title(title)
-    return norm in recent_titles
+    if not norm:
+        return False
+    if norm in recent_titles:
+        return True
+    # Guard against minor truncation mismatches (e.g. 88-char YouTube title cap)
+    if len(norm) >= 35:
+        for r in recent_titles:
+            if len(r) >= 35 and (norm.startswith(r[:35]) or r.startswith(norm[:35])):
+                return True
+    return False

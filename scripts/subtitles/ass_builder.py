@@ -26,20 +26,48 @@ def _format_ass_time(seconds: float) -> str:
     return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
 
 
+def _wrap_banner_text(text: str, max_chars: int = 34) -> str:
+    """Wrap hook banner neatly into 1-2 balanced ASS lines using \\N."""
+    words = text.strip().split()
+    if not words:
+        return ""
+    lines = []
+    cur = ""
+    for w in words:
+        cand = f"{cur} {w}".strip()
+        if len(cand) <= max_chars or not cur:
+            cur = cand
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return r"\N".join(lines[:2])
+
+
 def build_kinetic_ass(
     word_timings: list[dict],
     output_path: str,
     font_name: str = "Nirmala UI",
-    font_size: int = 58,
-    words_per_cue: int = 2
+    font_size: int = 78,
+    words_per_cue: int = 2,
+    hook_banner: str | None = None,
+    lang: str = "te"
 ) -> str:
     """
-    Compile word timings into an .ass subtitle file with word-by-word gold pop highlighting.
+    Compile word timings into an .ass subtitle file with word-by-word gold pop highlighting
+    plus an optional 3.5s Top Hook Pattern-Interrupt Banner for muted scrollers.
     Returns: path to generated .ass file.
     """
     import platform
     if font_name == "Nirmala UI" and platform.system() != "Windows":
-        font_name = "Noto Sans Telugu, Lohit Telugu, DejaVu Sans"
+        # Libass requires an exact single font family name (never a CSS comma list)
+        if lang == "hi":
+            font_name = "Noto Sans Devanagari"
+        elif lang == "en":
+            font_name = "DejaVu Sans"
+        else:
+            font_name = "Noto Sans Telugu"
 
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
 
@@ -51,16 +79,24 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Kinetic,{font_name},{font_size},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,6,0,2,40,40,420,1
+Style: Kinetic,{font_name},{font_size},&H00FFFFFF,&H000000FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,2,2,48,48,490,1
+Style: HookTop,{font_name},54,&H0000DDFF,&H000000FF,&H00000000,&HB0000000,1,0,0,0,100,100,0,0,3,14,0,8,60,60,140,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
     events = []
+    if hook_banner:
+        wrapped_hook = _wrap_banner_text(hook_banner, max_chars=30)
+        if wrapped_hook:
+            events.append(
+                f"Dialogue: 1,0:00:00.00,0:00:03.60,HookTop,,0,0,0,,{{\\fad(0,250)}}{wrapped_hook}"
+            )
+
     if not word_timings:
         with open(output_path, "w", encoding="utf-8") as f:
-            f.write(header)
+            f.write(header + ("\n".join(events) + "\n" if events else ""))
         return output_path
 
     # Group words into chunks of words_per_cue (1 to 2 words per chunk for rapid kinetic pop)
@@ -96,7 +132,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             for j, w_obj in enumerate(chunk):
                 w_text = w_obj["word"]
                 if j == active_idx:
-                    line_parts.append(f"{{\\c&H0000DDFF&\\fscx114\\fscy114\\t(0,130,\\fscx100\\fscy100)}}{w_text}{{\\c&H00FFFFFF&}}")
+                    line_parts.append(f"{{\\c&H0000DDFF&\\fscx116\\fscy116\\t(0,120,\\fscx100\\fscy100)}}{w_text}{{\\c&H00FFFFFF&}}")
                 else:
                     line_parts.append(w_text)
 

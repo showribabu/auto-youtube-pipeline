@@ -8,7 +8,9 @@ import urllib.parse
 import subprocess
 import tempfile
 from datetime import datetime
-from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageOps
+Image.MAX_IMAGE_PIXELS = None
+Image.MAX_IMAGE_PIXELS = None
 from config import (
     OUTPUT_WIDTH, OUTPUT_HEIGHT, OUTPUT_FPS, DEFAULT_DURATION,
     FFMPEG, FFPROBE, CACHE_DIR, ASSETS_DIR
@@ -262,13 +264,13 @@ def generate_cinematic_thumbnail(
                 req = urllib.request.Request(target_bg, headers=headers)
                 with urllib.request.urlopen(req, timeout=12) as resp:
                     img_data = resp.read()
-                    img = Image.open(io.BytesIO(img_data)).convert("RGB")
+                    img = ImageOps.exif_transpose(Image.open(io.BytesIO(img_data))).convert("RGB")
             except Exception as e:
                 logger.warning(f"Failed to fetch thumbnail base from URL: {e}")
                 img = None
         elif os.path.exists(target_bg):
             try:
-                img = Image.open(target_bg).convert("RGB")
+                img = ImageOps.exif_transpose(Image.open(target_bg)).convert("RGB")
             except Exception:
                 img = None
     elif isinstance(target_bg, Image.Image):

@@ -13,7 +13,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 
 # Add scripts dir to path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -122,7 +122,7 @@ def run_category(category: str, dry_run: bool = False, lang: str = "en") -> dict
     script_lines = content["script_lines"]
     tags         = list(content.get("tags", []))
     description  = content.get("description", "")
-    rate         = content.get("rate", "+0%")
+    rate         = content.get("rate", "+8%")
     visual_urls  = content.get("visual_urls")
     hook_text    = content.get("hook")
 
@@ -179,7 +179,8 @@ def run_category(category: str, dry_run: bool = False, lang: str = "en") -> dict
         title=title,
         category=category,
         recent_titles=recent_titles,
-        is_shorts=is_shorts
+        is_shorts=is_shorts,
+        ass_path=os.path.join(work_dir, "kinetic_subtitles.ass")
     )
     if not qa_ok:
         logger.error(f"[QA REJECTED] Video failed QA suite: {qa_msg}")
@@ -227,7 +228,23 @@ def run_category(category: str, dry_run: bool = False, lang: str = "en") -> dict
                 thumbnail_path=thumbnail_path,
                 default_language=lang,
             )
-            if video_id and video_id != "QUOTA_EXCEEDED":
+            if video_id == "AUTH_EXPIRED":
+                try:
+                    from notify import send_github_email_notification
+                    send_github_email_notification(
+                        title="[ACTION REQUIRED] YouTube OAuth Token Expired (invalid_grant)",
+                        body_markdown=(
+                            "Your YouTube API refresh token (`YOUTUBE_REFRESH_TOKEN`) expired or was revoked "
+                            "(common after 7 days when Google Cloud OAuth Consent Screen is in Testing mode).\n\n"
+                            "### How to Fix Permanently:\n"
+                            "1. Open Google Cloud Console -> APIs & Services -> OAuth consent screen -> Click **PUBLISH APP**.\n"
+                            "2. Run `python scripts/setup_auth.py` locally.\n"
+                            "3. Update GitHub Repository Secret `YOUTUBE_REFRESH_TOKEN` with the new token."
+                        )
+                    )
+                except Exception as ne:
+                    logger.warning(f"Auth notification error: {ne}")
+            elif video_id and video_id != "QUOTA_EXCEEDED":
                 if thumbnail_path:
                     set_thumbnail(video_id, thumbnail_path)
                 
@@ -258,20 +275,27 @@ def run_category(category: str, dry_run: bool = False, lang: str = "en") -> dict
 
     _prune_outputs()
 
-    status_str = "Published: " + video_id if (video_id and video_id != "QUOTA_EXCEEDED") else ("Quota Deferred" if video_id == "QUOTA_EXCEEDED" else "dry-run")
+    is_published = bool(video_id and video_id not in ("QUOTA_EXCEEDED", "AUTH_EXPIRED"))
+    status_str = (
+        f"Published: {video_id}" if is_published
+        else ("Auth Expired" if video_id == "AUTH_EXPIRED"
+              else ("Quota Deferred" if video_id == "QUOTA_EXCEEDED"
+                    else ("dry-run" if dry_run else "Upload Failed")))
+    )
     logger.info(f"Completed: {title} [{lang}] | Status: {status_str}")
 
-    _ledger_append({
-        "date": datetime.now().strftime("%Y-%m-%d"),
-        "category": category,
-        "lang": lang,
-        "title": title,
-        "video_id": video_id,
-        "video_path": output_path,
-        "dry_run": dry_run,
-    })
+    if is_published or video_id == "QUOTA_EXCEEDED" or dry_run:
+        _ledger_append({
+            "date": datetime.now().strftime("%Y-%m-%d"),
+            "category": category,
+            "lang": lang,
+            "title": title,
+            "video_id": video_id,
+            "video_path": output_path,
+            "dry_run": dry_run,
+        })
 
-    logger.info(f"Finished: {title} [{lang}] | Video ID: {video_id or 'dry-run'}")
+    logger.info(f"Finished: {title} [{lang}] | Video ID: {video_id or ('dry-run' if dry_run else 'FAILED')}")
 
     return {
         "category": category,
@@ -292,7 +316,7 @@ def run_scheduled_slot(dry_run: bool = False, slot: str | None = None) -> list[d
     Afternoon (~12:15 UTC / 17:45 IST): Tech Breakthroughs & Space Events (Telugu)
     Evening (~15:20 UTC / 20:50 IST): Ancient Wonders & Historical Legends (Telugu)
     """
-    utc_hour = datetime.utcnow().hour
+    utc_hour = datetime.now(timezone.utc).hour
     if slot is None:
         if 0 <= utc_hour < 5:
             slot = "morning"
@@ -317,10 +341,10 @@ def run_scheduled_slot(dry_run: bool = False, slot: str | None = None) -> list[d
         res = run_category(cat, dry_run=dry_run, lang=lang)
         if res:
             results.append(res)
-            if res.get("video_id") == "QUOTA_EXCEEDED":
-                logger.warning("YouTube 24-hr limit reached. Halting slot uploads.")
+            if res.get("video_id") in ("QUOTA_EXCEEDED", "AUTH_EXPIRED"):
+                logger.warning(f"Halting slot uploads ({res.get('video_id')}).")
                 break
-    published = sum(1 for r in results if r.get("video_id") and r["video_id"] != "QUOTA_EXCEEDED")
+    published = sum(1 for r in results if r.get("video_id") and r["video_id"] not in ("QUOTA_EXCEEDED", "AUTH_EXPIRED"))
     logger.info(f"━━━ Slot {slot.upper()} Finished: {published} video(s) published ━━━")
     return results
 
@@ -366,17 +390,17 @@ if __name__ == "__main__":
     if args.category:
         r = run_category(args.category, dry_run=args.test, lang=args.lang)
         print(f"Result: {r}" if r else "No video generated")
-        if not args.test and (not r or not r.get("video_id") or r.get("video_id") == "QUOTA_EXCEEDED"):
+        if not args.test and (not r or not r.get("video_id") or r.get("video_id") in ("QUOTA_EXCEEDED", "AUTH_EXPIRED")):
             sys.exit(1)
     elif args.auto_slot or args.slot:
         results = run_scheduled_slot(dry_run=args.test, slot=args.slot)
-        published = sum(1 for r in results if r.get("video_id") and r["video_id"] != "QUOTA_EXCEEDED")
+        published = sum(1 for r in results if r.get("video_id") and r["video_id"] not in ("QUOTA_EXCEEDED", "AUTH_EXPIRED"))
         print(f"Slot run completed: {len(results)} generated, {published} published")
         if not args.test and published == 0:
             sys.exit(1)
     elif args.run_all:
         results = run_all_categories(dry_run=args.test)
-        published = sum(1 for r in results if r.get("video_id") and r["video_id"] != "QUOTA_EXCEEDED")
+        published = sum(1 for r in results if r.get("video_id") and r["video_id"] not in ("QUOTA_EXCEEDED", "AUTH_EXPIRED"))
         print(f"Generated {len(results)} video(s), Published {published} video(s)")
         if not args.test and published == 0:
             sys.exit(1)

@@ -177,7 +177,16 @@ def upload_video(
                 )
                 return "QUOTA_EXCEEDED"
 
-            # 2. Transient network or 5xx server errors -> Retry with backoff
+            # 2. Expired or Revoked OAuth Refresh Token (e.g. Google Cloud app in Testing mode > 7 days)
+            if "invalid_grant" in err_str:
+                logger.error(
+                    f"CRITICAL AUTH FAILURE (invalid_grant): YOUTUBE_REFRESH_TOKEN expired or revoked! "
+                    f"Publish your Google Cloud OAuth Consent Screen to 'In production', run 'python scripts/setup_auth.py', "
+                    f"and update the GitHub Secret YOUTUBE_REFRESH_TOKEN."
+                )
+                return "AUTH_EXPIRED"
+
+            # 3. Transient network or 5xx server errors -> Retry with backoff
             is_transient = any(code in err_str for code in ["500", "502", "503", "504", "timed out", "ConnectionResetError"])
             if attempt < max_attempts and is_transient:
                 backoff = RETRY_DELAY * attempt

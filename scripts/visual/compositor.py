@@ -10,7 +10,10 @@ Assembles world-class 1080x1920 vertical Shorts:
 """
 
 import os
+import re
 import subprocess
+from PIL import Image, ImageOps
+Image.MAX_IMAGE_PIXELS = None
 from config import FFMPEG, FFPROBE
 from logger import get_logger
 from visual.motion import create_ken_burns_clip, concatenate_scenes_with_crossfade
@@ -24,30 +27,39 @@ logger = get_logger("compositor")
 
 
 def _get_category_photo(category: str, slide_idx: int, work_dir: str, visual_urls: list[str] | None = None) -> str:
-    """Fetch and cache high-res category or topic-curated image to file."""
+    """Fetch and cache high-res category or topic-curated image to file, rejecting low-res thumbnails."""
     cache_path = os.path.join(work_dir, f"bg_photo_{slide_idx:02d}.jpg")
     if os.path.exists(cache_path) and os.path.getsize(cache_path) > 10_000:
         return cache_path
 
-    # Prioritize topic-specific curated URLs (100% relevant, zero motherboard mismatch)
+    # Try topic-specific URLs starting at slide_idx, rotating if one fails or is low-res
     if visual_urls and len(visual_urls) > 0:
-        target_url = visual_urls[slide_idx % len(visual_urls)]
-        try:
-            import urllib.request
-            from PIL import Image
-            headers = {"User-Agent": "OmniPulsePipeline/2.0 (https://github.com/showribabu/auto-youtube-pipeline; admin@omnipulse.org)"}
-            req = urllib.request.Request(target_url, headers=headers)
-            with urllib.request.urlopen(req, timeout=15) as r, open(cache_path, "wb") as f:
-                f.write(r.read())
-            if os.path.exists(cache_path) and os.path.getsize(cache_path) > 10_000:
-                with Image.open(cache_path) as im:
-                    im = im.convert("RGB")
+        import urllib.request
+        headers = {"User-Agent": "OmniPulsePipeline/2.0 (https://github.com/showribabu/auto-youtube-pipeline; admin@omnipulse.org)"}
+        n_urls = len(visual_urls)
+        for attempt_offset in range(n_urls):
+            target_url = visual_urls[(slide_idx + attempt_offset) % n_urls]
+            tmp_raw = os.path.join(work_dir, f"raw_tmp_{slide_idx}_{attempt_offset}.img")
+            try:
+                req = urllib.request.Request(target_url, headers=headers)
+                with urllib.request.urlopen(req, timeout=15) as r, open(tmp_raw, "wb") as f:
+                    f.write(r.read())
+                if not os.path.exists(tmp_raw) or os.path.getsize(tmp_raw) <= 15_000:
+                    continue
+                with Image.open(tmp_raw) as im:
+                    im = ImageOps.exif_transpose(im).convert("RGB")
                     tw, th = 1080, 1920
                     target_ratio = tw / th
                     w, h = im.size
+                    if w < 600 or h < 450:
+                        logger.warning(f"Skipping low-res photo ({w}x{h}): {target_url[:70]}")
+                        continue
                     curr_ratio = w / h
                     if curr_ratio > target_ratio:
                         new_w = int(h * target_ratio)
+                        if new_w < 380:
+                            logger.warning(f"Skipping ultra-wide low-res crop ({new_w}px): {target_url[:70]}")
+                            continue
                         offset = (w - new_w) // 2
                         im = im.crop((offset, 0, offset + new_w, h))
                     else:
@@ -56,9 +68,17 @@ def _get_category_photo(category: str, slide_idx: int, work_dir: str, visual_url
                         im = im.crop((0, offset, w, offset + new_h))
                     im = im.resize((tw, th), Image.Resampling.LANCZOS)
                     im.save(cache_path, "JPEG", quality=95)
+                if os.path.exists(tmp_raw):
+                    os.remove(tmp_raw)
                 return cache_path
-        except Exception as e:
-            logger.warning(f"Curated photo download failed for {target_url}: {e}")
+            except Exception as e:
+                logger.warning(f"Curated photo download failed for {target_url[:70]}: {e}")
+            finally:
+                if os.path.exists(tmp_raw):
+                    try:
+                        os.remove(tmp_raw)
+                    except OSError:
+                        pass
 
     img = _fetch_background_image(category, 1080, 1920, slide_idx)
     if img:
@@ -66,7 +86,6 @@ def _get_category_photo(category: str, slide_idx: int, work_dir: str, visual_url
         return cache_path
     
     # Solid fallback color if network fails
-    from PIL import Image
     fallback = Image.new("RGB", (1080, 1920), (16, 20, 32))
     fallback.save(cache_path, "JPEG")
     return cache_path
@@ -116,9 +135,20 @@ def render_pro_short(
     mixed_audio_path = os.path.join(work_dir, "audio_mixed.mp3")
     mix_speech_and_bgm(speech_path, mixed_audio_path, category=category, bgm_volume=0.08, sfx_cues=sfx_cues)
 
-    # 4. Compile bouncy kinetic .ass subtitles
+    # 4. Compile bouncy kinetic .ass subtitles + 3.5s Top Pattern-Interrupt Hook Banner
     ass_path = os.path.join(work_dir, "kinetic_subtitles.ass")
-    build_kinetic_ass(word_timings, ass_path, font_name="Nirmala UI", font_size=64, words_per_cue=2)
+    clean_banner = re.sub(r"#\w+", "", title).strip()
+    if ":" in clean_banner:
+        clean_banner = clean_banner.split(":", 1)[0].strip()
+    build_kinetic_ass(
+        word_timings,
+        ass_path,
+        font_name="Nirmala UI",
+        font_size=78,
+        words_per_cue=2,
+        hook_banner=clean_banner,
+        lang=lang,
+    )
 
     # 5. Generate high-velocity visual scene clips (alternating camera motions)
     scene_clips = []

@@ -26,7 +26,8 @@ def validate_all_gates(
     title: str,
     category: str,
     recent_titles: set[str],
-    is_shorts: bool = True
+    is_shorts: bool = True,
+    ass_path: str | None = None
 ) -> tuple[bool, str]:
     """
     Run full 6-gate verification on generated Short.
@@ -61,6 +62,18 @@ def validate_all_gates(
         msg = f"[GATE 4 FAIL] Missing glyph box '□' detected in title: {title}"
         logger.error(msg)
         return False, msg
+    if ass_path and os.path.exists(ass_path):
+        with open(ass_path, "r", encoding="utf-8") as af:
+            ass_text = af.read()
+        for line in ass_text.splitlines():
+            if line.startswith("Style:"):
+                parts = line.split(",")
+                # ASS Style Format: Name, Fontname, Fontsize, ...
+                # Comma inside Fontname breaks libass font resolution!
+                if len(parts) > 23 or (len(parts) >= 2 and parts[1].strip() in ("", "DejaVu Sans") and any(0x0C00 <= ord(c) <= 0x0C7F for c in ass_text)):
+                    msg = f"[GATE 4 FAIL] Invalid ASS font mapping detected for Indic subtitles: {line}"
+                    logger.error(msg)
+                    return False, msg
     logger.info("✓ Gate 4 Passed: Kinetic Subtitles & Zero Glyph Boxes.")
 
     # Gate 5 & 6: Technical Container Probe
