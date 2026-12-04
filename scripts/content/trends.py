@@ -50,8 +50,8 @@ CURATED_TREND_VISUALS = {
     "ancient_history": [
         "https://upload.wikimedia.org/wikipedia/commons/0/0a/Front_side_of_Veerabhadra_Temple%2C_Lepakshi.jpg",
         "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg/1920px-Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg",
-        "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=1080&h=1920&fit=crop",
-        "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1080&h=1920&fit=crop"
+        "https://upload.wikimedia.org/wikipedia/commons/4/4a/Fort_warangal11.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/e/e0/Hampi%2C_Vittala_Temple%2C_chariot_%289881832023%29.jpg"
     ],
     "space_astronomy": [
         "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1080&h=1920&fit=crop",
