@@ -439,5 +439,14 @@
     "video_id": null,
     "video_path": "/home/runner/work/auto-youtube-pipeline/auto-youtube-pipeline/output/history_te/20261203_172306_Shorts_te.mp4",
     "dry_run": false
+  },
+  {
+    "date": "2026-12-04",
+    "category": "trending_devotional",
+    "lang": "te",
+    "title": "\u0c2a\u0c42\u0c30\u0c40 \u0c1c\u0c17\u0c28\u0c4d\u0c28\u0c3e\u0c25 \u0c06\u0c32\u0c2f 7 \u0c05\u0c02\u0c24\u0c41\u0c1a\u0c3f\u0c15\u0c4d\u0c15\u0c28\u0c3f \u0c30\u0c39\u0c38\u0c4d\u0c2f\u0c3e\u0c32\u0c41: \u0c17\u0c3e\u0c32\u0c3f\u0c15\u0c3f \u0c0e\u0c26\u0c41\u0c30\u0c41\u0c17\u0c3e \u0c0e\u0c17\u0c3f\u0c30\u0c47 \u0c1c\u0c46\u0c02\u0c21\u0c3e! #Shorts",
+    "video_id": null,
+    "video_path": "/home/runner/work/auto-youtube-pipeline/auto-youtube-pipeline/output/trending_devotional_te/20261204_030730_7_Shorts_te.mp4",
+    "dry_run": false
   }
 ]
