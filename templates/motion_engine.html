@@ -233,6 +233,7 @@
         duration: 24.0,
         transitionDur: 0.42,
         energyEnvelope: [],
+        imageAssets: {},
         scenes: [
           { backdrop: "storm_city", character: "flashman", pose: "shocked", expression: "shocked", prop: "lightning_orb", camera: "impact_shake", transition: "flash_cut", accent: "#FFD43B", sfx: "boom", label: "FLASHMAN" },
           { backdrop: "clockwork_void", character: "flashman", pose: "running", expression: "determined", prop: "clock_gears", camera: "z_zoom_in", transition: "zoom_through", accent: "#00E5FF", sfx: "zap", label: "TIME FREEZE" },
@@ -240,6 +241,21 @@
           { backdrop: "sunset_horizon", character: "flashman", pose: "hero_landing", expression: "happy", prop: "shield", camera: "tilt_reveal", transition: "whip", accent: "#22C55E", sfx: "chime", label: "SAVED!" }
         ],
       };
+
+      const LOADED_IMAGES = {};
+      function preloadImageAssets(assets) {
+        const promises = [];
+        Object.entries(assets || {}).forEach(([key, src]) => {
+          if (!src || LOADED_IMAGES[key]) return;
+          promises.push(new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => { LOADED_IMAGES[key] = img; resolve(); };
+            img.onerror = () => resolve();
+            img.src = src;
+          }));
+        });
+        return Promise.all(promises);
+      }
 
       function normalizeSceneTimings() {
         const scenes = STATE.scenes || [];
@@ -297,8 +313,26 @@
         ocean_abyss:    ["#010a14", "#04233b", "#084c61"],
       };
 
-      // ─── LAYER 1 & 2: PARALLAX BACKDROPS ───────────────────────────────
-      function drawBackdrop(backdrop, t, accent, camShiftX, camShiftY, w, h) {
+      // ─── LAYER 1 & 2: PARALLAX BACKDROPS (PHOTO / AI + PROCEDURAL) ───
+      function drawImageCover(img, x, y, w, h, alpha = 1.0) {
+        if (!img || !img.width || !img.height) return;
+        const ir = img.width / img.height;
+        const tr = w / h;
+        let sx = 0, sy = 0, sw = img.width, sh = img.height;
+        if (ir > tr) {
+          sw = img.height * tr;
+          sx = (img.width - sw) / 2;
+        } else {
+          sh = img.width / tr;
+          sy = (img.height - sh) / 2;
+        }
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+        ctx.restore();
+      }
+
+      function drawBackdrop(backdrop, t, accent, camShiftX, camShiftY, w, h, bgKey) {
         const cols = BACKDROP_COLORS[backdrop] || BACKDROP_COLORS.storm_city;
         const grad = ctx.createLinearGradient(0, 0, 0, h);
         grad.addColorStop(0, cols[0]);
@@ -306,6 +340,20 @@
         grad.addColorStop(1, cols[2]);
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
+
+        const bgImg = (bgKey && LOADED_IMAGES[bgKey]) || LOADED_IMAGES["bg_" + backdrop];
+        if (bgImg) {
+          ctx.save();
+          ctx.translate(camShiftX * 0.40, camShiftY * 0.40);
+          drawImageCover(bgImg, -w * 0.08, -h * 0.08, w * 1.16, h * 1.16, 0.72);
+          ctx.restore();
+          const scrim = ctx.createLinearGradient(0, 0, 0, h);
+          scrim.addColorStop(0, "rgba(6, 10, 20, 0.58)");
+          scrim.addColorStop(0.5, "rgba(6, 10, 20, 0.38)");
+          scrim.addColorStop(1, "rgba(4, 6, 14, 0.85)");
+          ctx.fillStyle = scrim;
+          ctx.fillRect(0, 0, w, h);
+        }
 
         // Ambient radial glow behind centerpiece
         const px0 = w * 0.5 + camShiftX * 0.25;
@@ -571,7 +619,67 @@
         ai_entity:     { suit: "#0891b2", trim: "#22d3ee", skin: "#cffafe", hair: "#0e7490", cape: null, circuit: true },
       };
 
-      function drawCharacter(character, pose, expression, accent, t, progress, w, h, voiceEnergy) {
+      function drawCharacter(character, pose, expression, accent, t, progress, w, h, voiceEnergy, subjKey) {
+        const subjImg = (subjKey && LOADED_IMAGES[subjKey]) || LOADED_IMAGES["char_" + character];
+        if (subjImg) {
+          const s = w / 1080;
+          const cx = w * 0.50;
+          const cy = h * 0.42 + Math.sin(t * 3.2) * 14 * s;
+          const r = 215 * s;
+
+          // Pulsing voice-reactive holographic aura ring
+          const pulseR = r + (22 + voiceEnergy * 28) * s;
+          const rg = ctx.createRadialGradient(cx, cy, r * 0.75, cx, cy, pulseR + 60 * s);
+          rg.addColorStop(0, accent + "88");
+          rg.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.arc(cx, cy, pulseR + 60 * s, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Rotating segmented HUD ring around the real/AI human centerpiece
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(t * 0.45);
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 6 * s;
+          ctx.setLineDash([42 * s, 22 * s]);
+          ctx.beginPath();
+          ctx.arc(0, 0, r + 18 * s, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+
+          // Circular masked photorealistic AI-human / character portrait
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.clip();
+          const zoom = 1.05 + 0.08 * Math.sin(progress * Math.PI);
+          drawImageCover(subjImg, cx - r * zoom, cy - r * zoom, r * 2 * zoom, r * 2 * zoom, 1.0);
+          ctx.restore();
+
+          // Crisp rim border
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 7 * s;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Active voice equalizer bars at bottom of portrait medallion
+          const bars = 12;
+          const barW = 10 * s;
+          const barGap = 8 * s;
+          const bxStart = cx - ((bars * (barW + barGap)) - barGap) / 2;
+          for (let i = 0; i < bars; i++) {
+            const amp = 0.25 + 0.75 * voiceEnergy * Math.abs(Math.sin(t * 11 + i * 0.9));
+            const bh = (10 + amp * 34) * s;
+            ctx.fillStyle = accent;
+            ctx.fillRect(bxStart + i * (barW + barGap), cy + r - bh * 0.5 + 28 * s, barW, bh);
+          }
+          return;
+        }
+
         const st = CHAR_STYLES[character] || CHAR_STYLES.hero_human;
         const s = w / 1080;
 
@@ -967,7 +1075,7 @@
         const bw = tw + 56 * s;
         const bh = 68 * s;
         const bx = w * 0.5 - bw / 2;
-        const by = h * 0.67 + Math.sin(t * 4) * 5 * s;
+        const by = h * 0.595 + Math.sin(t * 4) * 5 * s;
 
         ctx.fillStyle = "rgba(8, 12, 24, 0.85)";
         ctx.strokeStyle = accent;
@@ -1036,11 +1144,11 @@
         ctx.translate(-w / 2, -h / 2);
 
         const voiceEnergy = sampleVoiceEnergy(t);
-        drawBackdrop(sc.backdrop, t, sc.accent || "#FFD43B", driftX, driftY, w, h);
+        drawBackdrop(sc.backdrop, t, sc.accent || "#FFD43B", driftX, driftY, w, h, sc.bgKey);
 
         ctx.save();
         ctx.translate(driftX, driftY);
-        drawCharacter(sc.character, sc.pose, sc.expression, sc.accent || "#FFD43B", t, sceneProgress, w, h, voiceEnergy);
+        drawCharacter(sc.character, sc.pose, sc.expression, sc.accent || "#FFD43B", t, sceneProgress, w, h, voiceEnergy, sc.subjKey);
         drawProp(sc.prop, sc.accent || "#FFD43B", t, w, h);
         drawSceneBadge(sc.label, sc.accent || "#FFD43B", t, w, h);
         ctx.restore();
@@ -1133,11 +1241,12 @@
       }
 
       // Expose deterministic headless control API
-      window.setTimelineState = (payload) => {
+      window.setTimelineState = async (payload) => {
         if (payload.width) canvas.width = Number(payload.width);
         if (payload.height) canvas.height = Number(payload.height);
         STATE = Object.assign({}, STATE, payload);
         normalizeSceneTimings();
+        await preloadImageAssets(STATE.imageAssets);
         renderFrameAt(0);
         return { width: canvas.width, height: canvas.height, scenes: STATE.scenes.length, duration: STATE.duration };
       };

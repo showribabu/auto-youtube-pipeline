@@ -273,8 +273,10 @@ def generate_dynamic_story(category: str, lang: str = "te", recent_titles: set[s
     """
     Generate an original high-craft Short:
     1. Live Gemini API if GEMINI_API_KEY is available and within quota.
-    2. Real-Photo Archival Documentary Vault (temples, bridges, historical sites + GPS + scene cards).
-    3. Offline Character Storytelling fallback (Flashman / AI-human / moral series).
+    2. Smart slot routing:
+       - 'trending_devotional' & 'history' -> Real-Photo Archival Documentary HUD first (temples, forts, heritage)
+       - 'trending_facts' & 'trending_news' -> Alternates between HTML5 Canvas Flashman/AI-Human Stories and Real-Photo Engineering Documentaries
+    3. Seamless cross-fallback so scheduled broadcasts never stall.
     """
     recent_titles = recent_titles or set()
 
@@ -282,15 +284,28 @@ def generate_dynamic_story(category: str, lang: str = "te", recent_titles: set[s
     if story:
         return story
 
+    norm = category.lower()
+    is_character_slot = ("facts" in norm or "news" in norm or "tech" in norm)
+    # Alternate character/AI-human Canvas stories cleanly across facts & news runs
+    prefer_canvas = is_character_slot and ((len(recent_titles) + (0 if "facts" in norm else 1)) % 2 == 1)
+
     from content.documentary_vault import get_documentary_story
+    from content.character_stories import get_character_story
+
+    if prefer_canvas:
+        char_story = get_character_story(category, lang=lang, recent_titles=recent_titles)
+        if char_story:
+            char_story.setdefault("source", "offline_character_vault")
+            logger.info(f"✓ HTML5 Canvas Character Story selected ({char_story['id']}): {char_story['title']}")
+            return char_story
+
     doc_story = get_documentary_story(category, lang=lang, recent_titles=recent_titles)
     if doc_story:
         logger.info(f"✓ Real-Photo Documentary Story selected ({doc_story['id']}): {doc_story['title']}")
         return doc_story
 
-    from content.character_stories import get_character_story
     fallback_story = get_character_story(category, lang=lang, recent_titles=recent_titles)
     if fallback_story:
         fallback_story.setdefault("source", "offline_character_vault")
-        logger.info(f"✓ Offline Character Story selected ({fallback_story['id']}): {fallback_story['title']}")
+        logger.info(f"✓ HTML5 Canvas Character Story selected ({fallback_story['id']}): {fallback_story['title']}")
     return fallback_story

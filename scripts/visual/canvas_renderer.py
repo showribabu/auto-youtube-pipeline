@@ -9,10 +9,12 @@ frames on both Windows and Ubuntu GitHub Actions runners.
 """
 
 import base64
+import json
 import os
 import shutil
 import struct
 import subprocess
+import urllib.request
 from pathlib import Path
 from urllib.parse import quote
 
@@ -20,6 +22,67 @@ from config import BASE_DIR, FFMPEG
 from logger import get_logger
 
 logger = get_logger("canvas_renderer")
+
+BACKDROP_IMAGE_URLS = {
+    "storm_city": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1080&h=1920&fit=crop",
+    "neon_lab": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1080&h=1920&fit=crop",
+    "deep_space": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1080&h=1920&fit=crop",
+    "clockwork_void": "https://images.unsplash.com/photo-1508962914676-134849a727f0?w=1080&h=1920&fit=crop",
+    "sunset_horizon": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1080&h=1920&fit=crop",
+    "forest_night": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1080&h=1920&fit=crop",
+    "ocean_abyss": "https://images.unsplash.com/photo-1551244072-5d12893278ab?w=1080&h=1920&fit=crop",
+    "ancient_fort": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Fort_warangal11.jpg",
+    "golden_temple": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Front_side_of_Veerabhadra_Temple%2C_Lepakshi.jpg",
+    "courtroom": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Hampi%2C_Vittala_Temple%2C_chariot_%289881832023%29.jpg",
+}
+
+CHARACTER_IMAGE_URLS = {
+    "ai_entity": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=720&h=720&fit=crop",
+    "hero_human": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=720&h=720&fit=crop",
+    "scientist": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=720&h=720&fit=crop",
+    "detective": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=720&h=720&fit=crop",
+    "astronaut": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=720&h=720&fit=crop",
+}
+
+
+def _fetch_data_uri(url: str) -> str | None:
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "OmniPulsePipeline/2.0"})
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            raw = resp.read()
+        if len(raw) < 8000:
+            return None
+        b64 = base64.b64encode(raw).decode("ascii")
+        return f"data:image/jpeg;base64,{b64}"
+    except Exception:
+        return None
+
+
+def _build_canvas_image_assets(scenes: list[dict]) -> dict[str, str]:
+    """Prefetch backdrop & photorealistic AI-human/scientist portrait assets as compact data URIs."""
+    assets: dict[str, str] = {}
+    needed_bgs = {sc.get("backdrop", "") for sc in scenes if sc.get("backdrop")}
+    needed_chars = {sc.get("character", "") for sc in scenes if sc.get("character")}
+
+    for bg in needed_bgs:
+        u = BACKDROP_IMAGE_URLS.get(bg)
+        if u:
+            uri = _fetch_data_uri(u)
+            if uri:
+                assets[f"bg_{bg}"] = uri
+
+    for ch in needed_chars:
+        # Leave Flashman as dynamic glowing cape/lightning superhero rig, use real/AI portraits for human/AI/scientist roles
+        if ch == "flashman":
+            continue
+        u = CHARACTER_IMAGE_URLS.get(ch)
+        if u:
+            uri = _fetch_data_uri(u)
+            if uri:
+                assets[f"char_{ch}"] = uri
+
+    logger.info(f"Preloaded {len(assets)} photorealistic backdrop & AI-human image assets for HTML5 Canvas")
+    return assets
 
 
 def _extract_voice_envelope(speech_path: str, duration: float, sample_hz: int = 20) -> list[float]:
@@ -116,12 +179,14 @@ def render_canvas_story(
     each_dur = total_dur / scene_count
     sfx_cues = [round(idx * each_dur, 2) for idx in range(1, scene_count)]
 
+    image_assets = _build_canvas_image_assets(scenes)
     payload = {
         "width": width,
         "height": height,
         "duration": total_dur,
         "transitionDur": min(0.42, each_dur * 0.32),
         "energyEnvelope": energy_env,
+        "imageAssets": image_assets,
         "scenes": scenes,
     }
 
@@ -153,7 +218,7 @@ def render_canvas_story(
     with sync_playwright() as p:
         launch_kwargs = {
             "headless": True,
-            "args": ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader"],
+            "args": ["--no-sandbox", "--disable-dev-shm-usage"],
         }
         if exec_path:
             launch_kwargs["executable_path"] = exec_path
