@@ -101,10 +101,21 @@ def render_pro_short(
     work_dir: str,
     lang: str = "en",
     visual_urls: list[str] | None = None,
-    hook_text: str | None = None
+    hook_text: str | None = None,
+    visual_mode: str = "photos",
+    scenes: list[dict] | None = None,
+    subtitle_mode: str = "kinetic_safe",
+    bgm_mood: str | None = None,
+    gps: str = "",
+    location_en: str = "",
+    scene_cards: list[dict] | None = None,
 ) -> str:
     """
     Assemble complete high-retention Short video.
+    Supports:
+    - `visual_mode='documentary_hud'`: Real temple/place photos inside archival HUD frame + GPS + waveform
+    - `visual_mode='canvas_25d'`: Animated 2.5D character motion-graphics engine
+    - `visual_mode='photos'`: Full-screen Ken Burns photo cuts
     Returns: path to final MP4 video.
     """
     os.makedirs(work_dir, exist_ok=True)
@@ -123,17 +134,106 @@ def render_pro_short(
     except Exception:
         total_dur = 25.0
 
-    logger.info(f"Assembling Pro Short: '{title}' [{category}] (Duration: {total_dur:.1f}s)")
+    logger.info(f"Assembling Pro Short: '{title}' [{category}] (Duration: {total_dur:.1f}s, Mode={visual_mode})")
 
-    # 2. Generate high-velocity scene pacing and calculate transition timestamps for SFX sync
-    crossfade_dur = 0.30
-    num_scenes = max(8, int(total_dur / 1.95))
-    scene_dur = round((total_dur + (num_scenes - 1) * crossfade_dur) / num_scenes, 2)
-    sfx_cues = [round((idx + 1) * (scene_dur - crossfade_dur), 2) for idx in range(num_scenes - 1)]
+    # Mode A: Real-Photo Archival Documentary HUD (temples, bridges, monuments, places)
+    if visual_mode == "documentary_hud":
+        try:
+            from visual.documentary_compositor import render_documentary_short
+            cards_count = max(len(scene_cards or []), min(8, len(visual_urls or []) + 2), 4)
+            crossfade_dur = 0.28
+            scene_dur = round((total_dur + (cards_count - 1) * crossfade_dur) / cards_count, 2)
+            sfx_cues = [round((idx + 1) * (scene_dur - crossfade_dur), 2) for idx in range(cards_count - 1)]
 
-    # 3. Mix speech with ambient BGM and cinematic SFX (sub-bass boom + whoosh transitions)
+            mixed_audio_path = os.path.join(work_dir, "audio_mixed.mp3")
+            mix_speech_and_bgm(
+                speech_path,
+                mixed_audio_path,
+                category=category,
+                bgm_volume=0.07,
+                sfx_cues=sfx_cues,
+                bgm_mood=bgm_mood,
+            )
+
+            # Place ASS subtitles cleanly inside the dedicated rounded dark box (y=1252..1396 -> MarginV=568)
+            ass_path = os.path.join(work_dir, "kinetic_subtitles.ass")
+            build_kinetic_ass(
+                word_timings,
+                ass_path,
+                font_name="Nirmala UI",
+                font_size=54,
+                words_per_cue=3,
+                hook_banner=None,
+                lang=lang,
+                subtitle_mode=subtitle_mode,
+                margin_v=568,
+            )
+
+            render_documentary_short(
+                title=title,
+                category=category,
+                total_dur=total_dur,
+                visual_urls=visual_urls or [],
+                scene_cards=scene_cards or [],
+                gps=gps,
+                location_en=location_en,
+                work_dir=work_dir,
+                mixed_audio_path=mixed_audio_path,
+                ass_path=ass_path,
+                output_video_path=output_video_path,
+            )
+            return output_video_path
+        except Exception as de:
+            logger.warning(f"Documentary HUD compositor failed, falling back cleanly: {de}")
+
+    # 2. Generate visual motion track FIRST so Canvas scene cuts align SFX cues accurately
+    motion_video_path = os.path.join(work_dir, "motion_track.mp4")
+    used_canvas = False
+    sfx_cues: list[float] = []
+
+    if visual_mode == "canvas_25d" and scenes:
+        try:
+            from visual.canvas_renderer import render_canvas_story
+            _, sfx_cues, _cover = render_canvas_story(
+                scenes=scenes,
+                speech_path=speech_path,
+                total_dur=total_dur,
+                output_video_path=motion_video_path,
+                work_dir=work_dir,
+                width=1080,
+                height=1920,
+                fps=24,
+            )
+            used_canvas = os.path.exists(motion_video_path) and os.path.getsize(motion_video_path) > 50_000
+        except Exception as ce:
+            logger.warning(f"2.5D Canvas renderer failed, falling back to photo Ken Burns: {ce}")
+            used_canvas = False
+
+    if not used_canvas:
+        crossfade_dur = 0.30
+        num_scenes = max(8, int(total_dur / 1.95))
+        scene_dur = round((total_dur + (num_scenes - 1) * crossfade_dur) / num_scenes, 2)
+        sfx_cues = [round((idx + 1) * (scene_dur - crossfade_dur), 2) for idx in range(num_scenes - 1)]
+
+        scene_clips = []
+        for idx in range(num_scenes):
+            scene_clip_path = os.path.join(work_dir, f"scene_{idx:03d}.mp4")
+            photo_path = _get_category_photo(category, idx, work_dir, visual_urls=visual_urls)
+            create_ken_burns_clip(photo_path, scene_dur, scene_clip_path, motion_type=idx % 3)
+            scene_clips.append(scene_clip_path)
+
+        concatenate_scenes_with_crossfade(scene_clips, motion_video_path, crossfade_dur=crossfade_dur, clip_dur=scene_dur)
+
+    # 3. Mix speech with adaptive ambient BGM and cinematic SFX (boom + whoosh transitions)
     mixed_audio_path = os.path.join(work_dir, "audio_mixed.mp3")
-    mix_speech_and_bgm(speech_path, mixed_audio_path, category=category, bgm_volume=0.08, sfx_cues=sfx_cues)
+    mix_speech_and_bgm(
+        speech_path,
+        mixed_audio_path,
+        category=category,
+        bgm_volume=0.08,
+        sfx_cues=sfx_cues,
+        bgm_mood=bgm_mood,
+    )
 
     # 4. Compile bouncy kinetic .ass subtitles + 3.5s Top Pattern-Interrupt Hook Banner
     ass_path = os.path.join(work_dir, "kinetic_subtitles.ass")
@@ -148,19 +248,8 @@ def render_pro_short(
         words_per_cue=2,
         hook_banner=clean_banner,
         lang=lang,
+        subtitle_mode=subtitle_mode,
     )
-
-    # 5. Generate high-velocity visual scene clips (alternating camera motions)
-    scene_clips = []
-    for idx in range(num_scenes):
-        scene_clip_path = os.path.join(work_dir, f"scene_{idx:03d}.mp4")
-        photo_path = _get_category_photo(category, idx, work_dir, visual_urls=visual_urls)
-        create_ken_burns_clip(photo_path, scene_dur, scene_clip_path, motion_type=idx % 3)
-        scene_clips.append(scene_clip_path)
-
-    # 6. Stitch visual scenes with crossfades
-    motion_video_path = os.path.join(work_dir, "motion_track.mp4")
-    concatenate_scenes_with_crossfade(scene_clips, motion_video_path, crossfade_dur=crossfade_dur, clip_dur=scene_dur)
 
     # 7. Final Compositor: Burn kinetic .ass subtitles directly onto motion track with mixed audio
     # Fix Windows backslash path escaping for FFmpeg subtitle filter

@@ -52,7 +52,9 @@ def build_kinetic_ass(
     font_size: int = 78,
     words_per_cue: int = 2,
     hook_banner: str | None = None,
-    lang: str = "te"
+    lang: str = "te",
+    subtitle_mode: str = "kinetic_safe",
+    margin_v: int = 490,
 ) -> str:
     """
     Compile word timings into an .ass subtitle file with word-by-word gold pop highlighting
@@ -79,7 +81,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Kinetic,{font_name},{font_size},&H00FFFFFF,&H000000FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,2,2,48,48,490,1
+Style: Kinetic,{font_name},{font_size},&H00FFFFFF,&H000000FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,6,2,2,68,68,{margin_v},1
 Style: HookTop,{font_name},54,&H0000DDFF,&H000000FF,&H00000000,&HB0000000,1,0,0,0,100,100,0,0,3,14,0,8,60,60,140,1
 
 [Events]
@@ -94,7 +96,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 f"Dialogue: 1,0:00:00.00,0:00:03.60,HookTop,,0,0,0,,{{\\fad(0,250)}}{wrapped_hook}"
             )
 
-    if not word_timings:
+    if not word_timings or subtitle_mode == "hook_only":
         with open(output_path, "w", encoding="utf-8") as f:
             f.write(header + ("\n".join(events) + "\n" if events else ""))
         return output_path

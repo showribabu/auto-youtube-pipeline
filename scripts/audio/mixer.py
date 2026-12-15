@@ -64,15 +64,21 @@ def mix_speech_and_bgm(
     output_path: str,
     category: str = "default",
     bgm_volume: float = 0.08,
-    sfx_cues: list[float] | None = None
+    sfx_cues: list[float] | None = None,
+    bgm_mood: str | None = None,
 ) -> str:
     """
     Mix speech audio with category ambient background music and cinematic SFX:
     - Speech is normalized with volume boost and dynamic compression.
-    - BGM is ducked at -22dB to -24dB.
+    - BGM adapts to bgm_mood ('none' disables BGM, leaving speech + SFX only).
     - Deep sub-bass boom impact hits at 0.0s on the opening hook.
     - Smooth cinematic whooshes hit at each scene cut timestamp.
     """
+    if bgm_mood == "none":
+        bgm_volume = 0.0
+    elif bgm_mood in ("heroic_tension", "mystery_pulse"):
+        bgm_volume = min(bgm_volume, 0.05)
+
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
     audio_base = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "audio")
     bgm_dir = os.path.join(audio_base, "bgm")
@@ -82,14 +88,14 @@ def mix_speech_and_bgm(
     whoosh_file = os.path.join(sfx_dir, "whoosh.mp3")
 
     # If user provided a custom BGM in assets/audio/bgm/, use it. Otherwise, auto-generate ambient pad.
-    if not os.path.exists(cat_bgm_file):
+    if bgm_volume > 0.0 and not os.path.exists(cat_bgm_file):
         _ensure_ambient_bgm(category, cat_bgm_file, duration=90.0)
 
     # Prepare inputs and filter graph
     cmd = [FFMPEG, "-y", "-i", speech_path]
     inputs_count = 1
 
-    has_bgm = os.path.exists(cat_bgm_file)
+    has_bgm = bgm_volume > 0.0 and os.path.exists(cat_bgm_file)
     if has_bgm:
         cmd.extend(["-stream_loop", "-1", "-i", cat_bgm_file])
         bgm_idx = inputs_count

@@ -963,6 +963,16 @@ def get_trending_story(category: str, lang: str = "en", recent_titles: set[str] 
     """
     recent_titles = recent_titles or set()
 
+    # 0. AI-Human / Flashman / Character 2.5D Story Mode (default ON)
+    if os.getenv("USE_CHARACTER_STORIES", "1") != "0":
+        try:
+            from content.story_engine import generate_dynamic_story
+            dyn_story = generate_dynamic_story(category, lang=lang, recent_titles=recent_titles)
+            if dyn_story:
+                return dyn_story
+        except Exception as e:
+            logger.warning(f"Dynamic character story generator fallback to curated vault: {e}")
+
     # Match category: 'trending_devotional', 'trending_news', 'trending_facts', 'history' or legacy names
     norm_cat = category.lower()
     if "devotional" in norm_cat:

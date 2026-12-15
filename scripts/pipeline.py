@@ -122,9 +122,16 @@ def run_category(category: str, dry_run: bool = False, lang: str = "en") -> dict
     script_lines = content["script_lines"]
     tags         = list(content.get("tags", []))
     description  = content.get("description", "")
-    rate         = content.get("rate", "+8%")
-    visual_urls  = content.get("visual_urls")
-    hook_text    = content.get("hook")
+    rate          = content.get("rate", "+8%")
+    visual_urls   = content.get("visual_urls")
+    hook_text     = content.get("hook")
+    visual_mode   = content.get("visual_mode", "photos")
+    scenes        = content.get("scenes")
+    subtitle_mode = content.get("subtitle_mode", "kinetic_safe")
+    bgm_mood      = content.get("bgm_mood")
+    gps           = content.get("gps", "")
+    location_en   = content.get("location_en", "")
+    scene_cards   = content.get("scene_cards")
 
     if is_shorts:
         tags.extend(["shorts", "viral", "trending", "youtubeshorts", "daily", "foryou"])
@@ -165,7 +172,14 @@ def run_category(category: str, dry_run: bool = False, lang: str = "en") -> dict
             work_dir=work_dir,
             lang=lang,
             visual_urls=visual_urls,
-            hook_text=hook_text
+            hook_text=hook_text,
+            visual_mode=visual_mode,
+            scenes=scenes,
+            subtitle_mode=subtitle_mode,
+            bgm_mood=bgm_mood,
+            gps=gps,
+            location_en=location_en,
+            scene_cards=scene_cards,
         )
     except Exception as e:
         logger.error(f"Pro video assembly failed: {e}")
@@ -188,7 +202,14 @@ def run_category(category: str, dry_run: bool = False, lang: str = "en") -> dict
 
     # Step 4: Generate cinematic thumbnail (competitor-grade 4K hook cover)
     try:
-        primary_bg = visual_urls[0] if (visual_urls and len(visual_urls) > 0) else None
+        doc_cover = os.path.join(work_dir, "doc_cover.jpg")
+        canvas_cover = os.path.join(work_dir, "canvas_cover.jpg")
+        if os.path.exists(doc_cover):
+            primary_bg = doc_cover
+        elif os.path.exists(canvas_cover):
+            primary_bg = canvas_cover
+        else:
+            primary_bg = visual_urls[0] if (visual_urls and len(visual_urls) > 0) else None
         generate_cinematic_thumbnail(
             title=title,
             category=category,
