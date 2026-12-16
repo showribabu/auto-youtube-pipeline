@@ -655,5 +655,14 @@
     "video_id": "6C4p_vPOuEw",
     "video_path": "/home/runner/work/auto-youtube-pipeline/auto-youtube-pipeline/output/trending_facts_te/20261216_072531_Shorts_te.mp4",
     "dry_run": false
+  },
+  {
+    "date": "2026-12-16",
+    "category": "trending_news",
+    "lang": "te",
+    "title": "\u0c2b\u0c4d\u0c32\u0c3e\u0c37\u0c4d\u200c\u0c2e\u0c4d\u0c2f\u0c3e\u0c28\u0c4d \u0c35\u0c3f\u0c32\u0c28\u0c4d \u0c35\u0c47\u0c38\u0c3f\u0c28 \u0c35\u0c3f\u0c02\u0c24 \u0c1f\u0c4d\u0c30\u0c3e\u0c2a\u0c4d: \u0c18\u0c30\u0c4d\u0c37\u0c23 \u0c32\u0c47\u0c28\u0c3f \u0c28\u0c17\u0c30\u0c02! #Shorts",
+    "video_id": "uyJKs0vrN1s",
+    "video_path": "/home/runner/work/auto-youtube-pipeline/auto-youtube-pipeline/output/trending_news_te/20261216_132554_Shorts_te.mp4",
+    "dry_run": false
   }
 ]
