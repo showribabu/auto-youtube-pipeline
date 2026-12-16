@@ -637,5 +637,14 @@
     "video_id": "MiiUAH7Qr8w",
     "video_path": "/home/runner/work/auto-youtube-pipeline/auto-youtube-pipeline/output/trending_devotional_te/20261216_030102_Shorts_te.mp4",
     "dry_run": false
+  },
+  {
+    "date": "2026-12-16",
+    "category": "trending_facts",
+    "lang": "te",
+    "title": "\u0c30\u0c3e\u0c2e\u0c47\u0c36\u0c4d\u0c35\u0c30\u0c02 \u0c2a\u0c3e\u0c02\u0c2c\u0c28\u0c4d \u0c35\u0c02\u0c24\u0c46\u0c28 \u0c05\u0c38\u0c32\u0c41 \u0c1a\u0c30\u0c3f\u0c24\u0c4d\u0c30: 1914 \u0c28\u0c3e\u0c1f\u0c3f \u0c07\u0c02\u0c1c\u0c28\u0c40\u0c30\u0c3f\u0c02\u0c17\u0c4d \u0c05\u0c26\u0c4d\u0c2d\u0c41\u0c24\u0c02! #Shorts",
+    "video_id": "myX9Ho9b87o",
+    "video_path": "/home/runner/work/auto-youtube-pipeline/auto-youtube-pipeline/output/trending_facts_te/20261216_055443_1914_Shorts_te.mp4",
+    "dry_run": false
   }
 ]
