@@ -628,5 +628,14 @@
     "video_id": "d4PD42srAl0",
     "video_path": "/home/runner/work/auto-youtube-pipeline/auto-youtube-pipeline/output/history_te/20261215_213534_Shorts_te.mp4",
     "dry_run": false
+  },
+  {
+    "date": "2026-12-16",
+    "category": "trending_devotional",
+    "lang": "te",
+    "title": "\u0c0e\u0c32\u0c4d\u0c32\u0c4b\u0c30\u0c3e \u0c15\u0c48\u0c32\u0c3e\u0c38\u0c28\u0c3e\u0c25 \u0c06\u0c32\u0c2f\u0c02: \u0c2a\u0c48\u0c28\u0c41\u0c02\u0c1a\u0c3f \u0c15\u0c3f\u0c02\u0c26\u0c15\u0c41 \u0c1a\u0c46\u0c15\u0c4d\u0c15\u0c3f\u0c28 \u0c2a\u0c4d\u0c30\u0c2a\u0c02\u0c1a\u0c2a\u0c41 \u0c0f\u0c15\u0c48\u0c15 \u0c05\u0c26\u0c4d\u0c2d\u0c41\u0c24\u0c02! #Shorts",
+    "video_id": "MiiUAH7Qr8w",
+    "video_path": "/home/runner/work/auto-youtube-pipeline/auto-youtube-pipeline/output/trending_devotional_te/20261216_030102_Shorts_te.mp4",
+    "dry_run": false
   }
 ]
