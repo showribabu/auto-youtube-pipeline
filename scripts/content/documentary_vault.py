@@ -372,6 +372,217 @@ DOCUMENTARY_STORIES = [
             {"tag": "IMMORTAL GENIUS", "headline_te": "అనంతాన్ని తెలిసిన భారతీయ మేధావి", "sub_en": "THE MAN WHO KNEW INFINITY", "split": True},
         ],
     },
+    {
+        "id": "doc_kakatiya_thoomu_irrigation",
+        "category": "history",
+        "gps": "17.9570° N, 79.5960° E",
+        "location_en": "WARANGAL · KAKATIYA ERA · 12TH CENTURY",
+        "wiki_slug": "Kakatiya_dynasty",
+        "search_query": "Ramappa tank Pakhal lake Warangal Kakatiya irrigation bund sluice",
+        "verified_urls": [
+            "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1080&h=1080&fit=crop",
+            "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1080&h=1080&fit=crop",
+            "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1080&h=1080&fit=crop",
+            "https://upload.wikimedia.org/wikipedia/commons/4/4a/Fort_warangal11.jpg",
+        ],
+        "bgm_mood": "heroic_tension",
+        "subtitle_mode": "kinetic_safe",
+        "te": {
+            "hook": "చెరువు మధ్యలో కనిపించే రెండు రాతి స్తంభాలు గుడి కాదు — 800 ఏళ్ల నాటి అద్భుతమైన వాటర్ ట్యాప్!",
+            "title": "తెలుగు నేల చెరువుల తూము సైన్స్: కాకతీయులు కట్ట తెగకుండా నీరు ఎలా వదిలేవారు?",
+            "lines": [
+                "పంటలు ఎండిపోతున్నాయని చెరువు గట్టును తవ్వేస్తే నీటి ఉధృతికి మొత్తం మట్టి కట్టే కొట్టుకుపోతుంది!",
+                "ఈ ప్రమాదాన్ని ఆపడానికే 800 ఏళ్ల క్రితం కాకతీయులు చెరువు అడుగు భాగంలో రాతి 'తూము' వ్యవస్థను కట్టారు.",
+                "చెరువు లోపల నీటి అడుగున రాతి గొట్టం వేసి, దాని ద్వారా మట్టి కట్ట కింద నుంచి సురక్షితంగా పొలాల్లోకి నీరు పంపేవారు.",
+                "నీటి మట్టం తగ్గినా లేదా పెరిగినా, పైనున్న రెండు రాతి స్తంభాల వద్ద ఉండే చెక్క ప్లగ్‌ను ఎత్తడం ద్వారా ఫ్లోను నియంత్రించేవారు.",
+                "అదే సమయంలో ఒక చెరువు నిండితే, మత్తడి ద్వారా ఆటోమేటిక్‌గా పక్క చెరువు నిండే 'గొలుసుకట్టు' గొలుసు వ్యవస్థ వేశారు.",
+                "ఎలాంటి మోటార్లు, కరెంట్ లేని కాలంలోనే గ్రావిటీ శక్తితో లక్షల ఎకరాలకు నీరు ఇచ్చిన తెలుగు ఇంజనీరింగ్ ఇది!"
+            ],
+            "tags": ["thoomu science", "kakatiya tanks", "ancient telugu engineering", "irrigation history"],
+            "description": "చెరువు కట్ట తెగకుండా నీరు పంపే కాకతీయుల తూము మరియు గొలుసుకట్టు చెరువుల ఇంజనీరింగ్ సైన్స్!",
+        },
+        "scene_cards": [
+            {"tag": "STEP 1 // THE PROBLEM", "headline_te": "కట్ట తవ్వితే చెరువు మొత్తం తెగిపోతుంది!", "sub_en": "HIGH WATER PRESSURE VS EARTHEN BUND", "split": False, "callout": "PRESSURE"},
+            {"tag": "STEP 2 // UNDERGROUND PIPE", "headline_te": "కట్ట కింద నుంచి రాతి తూము గొట్టం", "sub_en": "SUBSURFACE STONE SLUICE CONDUIT", "split": True, "callout": "GRAVITY FLOW"},
+            {"tag": "STEP 3 // CONTROL VALVE", "headline_te": "స్తంభాల మధ్య చెక్క ప్లగ్ నియంత్రణ", "sub_en": "ANCIENT FLOW REGULATOR PILLARS", "split": False, "callout": "NO MOTOR"},
+            {"tag": "STEP 4 // CHAIN TANKS", "headline_te": "ఒక చెరువు నిండితే మరొక చెరువులోకి నీరు", "sub_en": "KAKATIYA CASCADING CHAIN SYSTEM", "split": True, "callout": "ZERO WASTE"},
+        ],
+    },
+    {
+        "id": "doc_one_acre_seven_incomes",
+        "category": "trending_facts",
+        "gps": "16.5062° N, 80.6480° E",
+        "location_en": "ANDHRA & TELANGANA · INTEGRATED FARMING",
+        "wiki_slug": "Integrated_farming",
+        "search_query": "Integrated farming aquaculture duck farming horticulture India",
+        "verified_urls": [
+            "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1080&h=1080&fit=crop",
+            "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=1080&h=1080&fit=crop",
+            "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1080&h=1080&fit=crop",
+            "https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=1080&h=1080&fit=crop",
+            "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=1080&h=1080&fit=crop",
+            "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1080&h=1080&fit=crop",
+        ],
+        "bgm_mood": "heroic_tension",
+        "subtitle_mode": "kinetic_safe",
+        "te": {
+            "hook": "కేవలం ఒకే ఎకరం పొలం నుంచి ఏడాది పొడవునా ఏడు రకాల ఆదాయాలు ఎలా వస్తాయి?",
+            "title": "ఒక్క ఎకరంలో 7 ఆదాయాలు: పల్లెటూరిలో స్మార్ట్ ఇంటిగ్రేటెడ్ ఫార్మింగ్ సైన్స్!",
+            "lines": [
+                "ఒకే పంట వేసి నష్టపోయే బదులు, ఒక ఎకరం భూమిని ఐదు స్మార్ట్ పొరలుగా విభజిస్తే ఆదాయం ఏడు రెట్లు పెరుగుతుంది.",
+                "మొదటి దశ — మూలలో తవ్విన చిన్న కుంటలో చేపల పెంపకం ద్వారా ఆరు నెలల్లోనే స్థిరమైన ఆదాయం వస్తుంది.",
+                "రెండు & మూడు — ఆ కుంట పక్కనే బాతులు, నాటు కోళ్లను పెంచితే వాటి వ్యర్థాలు చేపలకు సహజ ఆహారంగా మారుతాయి!",
+                "నాలుగు — చెరువు గట్ల మీదే బొప్పాయి, అరటి, మునగ లాంటి పండ్ల చెట్లు వేస్తే భూమి ఖాళీగా పోదు.",
+                "ఐదు & ఆరు — ఆ పాడి పశువుల పేడతో బయోగ్యాస్ మరియు వర్మీ కంపోస్ట్ తయారు చేస్తే ఎరువుల ఖర్చు సున్నా అవుతుంది.",
+                "ఏడు — చివరగా మిగిలిన మట్టి పై భాగంలో తేనెటీగల పెట్టెలు పెడితే పంటల పరాగసంపర్కం పెరిగి తేనె ఆదాయం అదనంగా వస్తుంది!"
+            ],
+            "tags": ["1 acre farming", "7 incomes farming", "smart agriculture telugu", "integrated farming"],
+            "description": "ఒకే ఎకరం భూమిలో చేపలు, కోళ్లు, పండ్ల తోటలు, పాడి, తేనెటీగలతో 7 ఆదాయాలు పొందే ఇంటిగ్రేటెడ్ ఫార్మింగ్ మోడల్!",
+        },
+        "scene_cards": [
+            {"tag": "INCOME 1 // AQUACULTURE", "headline_te": "1. చిన్న ఫార్మ్ పాండ్‌లో చేపల పెంపకం", "sub_en": "HIGH-DENSITY POND HARVEST", "split": False, "callout": "1/7 FISH"},
+            {"tag": "INCOME 2–3 // POULTRY", "headline_te": "2 & 3. బాతులు, నాటు కోళ్ల సహజ చక్రం", "sub_en": "ZERO-FEED NATURAL SYMBIOSIS", "split": True, "callout": "3/7 EGGS"},
+            {"tag": "INCOME 4–5 // ORCHARDS & DAIRY", "headline_te": "4 & 5. గట్లపై పండ్లు + పాడి వర్మీ కంపోస్ట్", "sub_en": "BUND UTILIZATION · ORGANIC MANURE", "split": False, "callout": "5/7 MILK"},
+            {"tag": "INCOME 6–7 // BEEKEEPING", "headline_te": "6 & 7. బయోగ్యాస్ + తేనెటీగల పరాగసంపర్కం", "sub_en": "ZERO WASTE CIRCULAR FARM MODEL", "split": True, "callout": "7/7 HONEY"},
+        ],
+    },
+    {
+        "id": "doc_chenab_rail_bridge_arch",
+        "category": "trending_facts",
+        "gps": "33.1514° N, 74.8825° E",
+        "location_en": "REASI · JAMMU & KASHMIR · 359 METERS HIGH",
+        "wiki_slug": "Chenab_Rail_Bridge",
+        "search_query": "Chenab Rail Bridge arch Jammu Kashmir construction",
+        "verified_urls": [
+            "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1080&h=1080&fit=crop",
+            "https://images.unsplash.com/photo-1519817914152-22d216bb9170?w=1080&h=1080&fit=crop",
+        ],
+        "bgm_mood": "heroic_tension",
+        "subtitle_mode": "kinetic_safe",
+        "te": {
+            "hook": "పారిస్ ఈఫిల్ టవర్ కంటే 35 మీటర్లు ఎత్తులో రైలు వెళ్లే ప్రపంచపు అద్భుత వంతెన!",
+            "title": "చీనాబ్ రైల్వే బ్రిడ్జి సైన్స్: గంటకు 260 కి.మీ గాలిని, భూకంపాలను ఎలా తట్టుకుంటుంది?",
+            "lines": [
+                "జమ్మూ కశ్మీర్‌లోని చీనాబ్ నదిపై 359 మీటర్ల ఎత్తులో నిర్మించిన ఈ వంతెన ప్రపంచంలోనే ఎత్తైన రైల్వే ఆర్చ్ బ్రిడ్జి!",
+                "రెండు కొండల మధ్య లోయలో బలమైన స్తంభాలు వేయడం అసాధ్యం కాబట్టి, ఇంజనీర్లు భారీ స్టీల్ ఆర్చ్ డిజైన్ చేశారు.",
+                "ఆ వంపు ఆకారం రైలు బరువునంతా నేరుగా లోయ కిందకు కాకుండా, రెండు వైపులా ఉన్న దృఢమైన రాతి కొండల్లోకి పంపిస్తుంది!",
+                "గంటకు 266 కిలోమీటర్ల భయంకర తుఫాను గాలులను తట్టుకోవడానికి ఉక్కు ముక్కలను మైనస్ 40 డిగ్రీల కోల్డ్ టెస్ట్ చేశారు.",
+                "ఆర్చ్ నిర్మాణం కోసం నదికి రెండు వైపులా ప్రపంచపు పొడవైన కేబుల్ క్రేన్లు కట్టి ఆకాశంలోనే ఉక్కు భాగాలను కలిపారు.",
+                "జోన్-5 భూకంపాలను, భారీ పేలుళ్లను కూడా తట్టుకునేలా నిర్మించిన భారతీయ ఇంజనీరింగ్ సత్తా ప్రపంచానికే ఆదర్శం!"
+            ],
+            "tags": ["chenab bridge", "indian railways engineering", "tallest rail bridge", "telugu facts"],
+            "description": "ఈఫిల్ టవర్ కంటే ఎత్తైన చీనాబ్ రైల్వే వంతెన ఆర్చ్ ఫిజిక్స్ & భూకంప నిరోధక టెక్నాలజీ!",
+        },
+        "scene_cards": [
+            {"tag": "STEP 1 // EXTREME HEIGHT", "headline_te": "నదికి 359 మీటర్ల ఎత్తులో వంతెన", "sub_en": "35M TALLER THAN EIFFEL TOWER", "split": False, "callout": "359M HIGH"},
+            {"tag": "STEP 2 // ARCH PHYSICS", "headline_te": "లోయలో పిల్లర్ లేని ఉక్కు వంపు బలం", "sub_en": "WEIGHT TRANSFERRED TO MOUNTAIN FLANKS", "split": True, "callout": "ARCH LOAD"},
+            {"tag": "STEP 3 // WIND & QUAKE TEST", "headline_te": "266 కి.మీ గాలులు, జోన్-5 భూకంప రక్షణ", "sub_en": "BLAST-PROOF STEEL TRUSS", "split": False, "callout": "266 KM/H"},
+            {"tag": "STEP 4 // CABLE CRANES", "headline_te": "ఆకాశంలో రెండు వైపుల నుంచి జతచేసిన ఆర్చ్", "sub_en": "WORLD RECORD RAIL ENGINEERING", "split": True, "callout": "1,315M LONG"},
+        ],
+    },
+    {
+        "id": "doc_kaleshwaram_lift_irrigation",
+        "category": "trending_news",
+        "gps": "18.8110° N, 79.9070° E",
+        "location_en": "TELANGANA · WORLD'S LARGEST LIFT IRRIGATION",
+        "wiki_slug": "Kaleshwaram_Lift_Irrigation_Project",
+        "search_query": "Kaleshwaram Lift Irrigation pump house barrage Telangana",
+        "verified_urls": [
+            "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1080&h=1080&fit=crop",
+            "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1080&h=1080&fit=crop",
+            "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1080&h=1080&fit=crop",
+        ],
+        "bgm_mood": "heroic_tension",
+        "subtitle_mode": "kinetic_safe",
+        "te": {
+            "hook": "ఎప్పుడూ కిందకు ప్రవహించే నదిని ఏకంగా 618 మీటర్లు పైకి ఎత్తే భారతీయ సైన్స్!",
+            "title": "నదిని వెనక్కి పంపే భారీ పంపులు: లిఫ్ట్ ఇరిగేషన్ అసలు ఎలా పనిచేస్తుంది?",
+            "lines": [
+                "సాధారణంగా నదులు ఎత్తైన కొండల నుంచి సముద్రం వైపు కిందకు ప్రవహిస్తాయి — కానీ ఎత్తులో ఉన్న పొలాలకు నీరు ఎలా వెళ్తుంది?",
+                "గోదావరి నీటిని సముద్ర మట్టం నుంచి ఏకంగా 618 మీటర్ల ఎత్తుకు తీసుకువెళ్లడానికి దశలవారీ 'మెగా పంప్ హౌస్‌లు' నిర్మించారు.",
+                "మొదట బ్యారేజీలో నీటిని ఆపి, భూగర్భ సొరంగాల ద్వారా జంబో పంపుల దగ్గరికి గ్రావిటీతో పంపిస్తారు.",
+                "అక్కడ ఉన్న ఒక్కో మెగావాట్ మోటార్ సెకనుకు వేలాది లీటర్ల నీటిని భారీ పైపుల ద్వారా ఎత్తైన రిజర్వాయర్లలోకి తోడుతుంది!",
+                "ప్రతి దశలోనూ నీటి పీడనాన్ని సమం చేయడానికి సర్జ్ పూల్స్ అనే రక్షణ గదులను భూమి లోపలే మలిచారు.",
+                "ఇలా 1,800 కిలోమీటర్ల కాలువల నెట్‌వర్క్ ద్వారా ఎండిపోయిన చెరువులను సైతం ఏడాది పొడవునా నింపగలుగుతున్నారు!"
+            ],
+            "tags": ["lift irrigation science", "kaleshwaram engineering", "telangana rivers", "telugu tech"],
+            "description": "గ్రావిటీకి వ్యతిరేకంగా నది నీటిని వందల మీటర్ల ఎత్తుకు ఎత్తే లిఫ్ట్ ఇరిగేషన్ ఇంజనీరింగ్ సైన్స్!",
+        },
+        "scene_cards": [
+            {"tag": "STEP 1 // GRAVITY CAPTURE", "headline_te": "బ్యారేజీ నుంచి భూగర్భ సొరంగంలోకి నీరు", "sub_en": "BARRAGE TO UNDERGROUND TUNNELS", "split": False, "callout": "STAGE 1"},
+            {"tag": "STEP 2 // SURGE POOLS", "headline_te": "నీటి పీడనాన్ని తగ్గించే భూగర్భ ట్యాంకులు", "sub_en": "HYDRODYNAMIC SURGE CHAMBERS", "split": True, "callout": "PRESSURE SAFE"},
+            {"tag": "STEP 3 // MEGA PUMPS", "headline_te": "618 మీటర్ల ఎత్తుకు నీటిని ఎత్తే మోటార్లు", "sub_en": "MULTI-STAGE PUMPING LIFT", "split": False, "callout": "618M LIFT"},
+            {"tag": "STEP 4 // RESERVOIR CHAIN", "headline_te": "1,800 కి.మీ కాలువల ద్వారా చెరువుల భర్తీ", "sub_en": "REVIVING DRY AGRICULTURAL BASINS", "split": True, "callout": "IRRIGATION"},
+        ],
+    },
+    {
+        "id": "doc_atal_tunnel_himalayas",
+        "category": "trending_news",
+        "gps": "32.3642° N, 77.1436° E",
+        "location_en": "ROHTANG PASS · 10,000 FT HIGH · 9.02 KM",
+        "wiki_slug": "Atal_Tunnel",
+        "search_query": "Atal Tunnel Rohtang Himachal highway engineering",
+        "verified_urls": [
+            "https://images.unsplash.com/photo-1519817914152-22d216bb9170?w=1080&h=1080&fit=crop",
+            "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1080&h=1080&fit=crop",
+        ],
+        "bgm_mood": "heroic_tension",
+        "subtitle_mode": "kinetic_safe",
+        "te": {
+            "hook": "పది వేల అడుగుల మంచు కొండ లోపల 9 కిలోమీటర్ల హైవే ఎలా తవ్వారు?",
+            "title": "అటల్ సొరంగం ఇంజనీరింగ్: హిమాలయాల లోపల జలపాతాన్ని జయించిన సైన్స్!",
+            "lines": [
+                "మంచు తుఫానుల వల్ల ప్రతి ఏటా ఆరు నెలలు రోడ్లు మూసుకుపోయే రోహ్‌తాంగ్ పాస్ కింద పదేళ్లు కష్టపడి 9 కిలోమీటర్ల అటల్ టన్నెల్ వేశారు.",
+                "కొండను తవ్వుతున్నప్పుడు మధ్యలో ఉన్న 'సెరీ నాలా' జలపాతం నుంచి గంటకు 30 లక్షల లీటర్ల నీరు లోపలికి పోటెత్తింది!",
+                "ప్రాజెక్ట్ ఆగిపోతుందని అందరూ భయపడ్డ వేళ, ఇంజనీర్లు ముందుగా గ్రౌటింగ్ పద్ధతితో రాతి పగుళ్లను రసాయన కాంక్రీటుతో మూసేశారు.",
+                "మనుషుల ఊపిరి ఆడకుండా ఉండటానికి సొరంగం పైభాగంలో ప్రత్యేక సెమీ-ట్రాన్స్‌వర్స్ వెంటిలేషన్ పైపులు అమర్చారు.",
+                "ప్రతి అర కిలోమీటరుకు అత్యవసర బయటకు వెళ్లే ఎమర్జెన్సీ టన్నెల్‌ను మెయిన్ రోడ్డు కిందనే సురక్షితంగా కట్టారు!",
+                "ఒకప్పుడు 5 గంటలు పట్టే ప్రమాదకర పర్వత ప్రయాణాన్ని ఈ ఆధునిక టన్నెల్ కేవలం 15 నిమిషాలకు తగ్గించింది!"
+            ],
+            "tags": ["atal tunnel", "tunnel engineering", "himalayas", "indian infrastructure"],
+            "description": "కొండ లోపలి జలపాతాన్ని ఆపి 10,000 అడుగుల ఎత్తులో నిర్మించిన అటల్ సొరంగపు ఇంజనీరింగ్ రహస్యం!",
+        },
+        "scene_cards": [
+            {"tag": "STEP 1 // 10,000 FT CHALLENGE", "headline_te": "6 నెలలు మంచులో కప్పబడే పర్వత మార్గం", "sub_en": "ROHTANG PASS WINTER ISOLATION", "split": False, "callout": "10,000 FT"},
+            {"tag": "STEP 2 // SERI NALA FLOOD", "headline_te": "తవ్వకంలో పోటెత్తిన భూగర్భ జలపాతం", "sub_en": "HIGH-PRESSURE GROUTING FIX", "split": True, "callout": "3M LITERS/HR"},
+            {"tag": "STEP 3 // DUAL DECK SAFETY", "headline_te": "రోడ్డు కిందే రహస్య ఎమర్జెన్సీ టన్నెల్", "sub_en": "VENTILATION + ESCAPE CORRIDOR", "split": False, "callout": "500M EXITS"},
+            {"tag": "STEP 4 // TIME SAVED", "headline_te": "5 గంటల ప్రయాణం కేవలం 15 నిమిషాలు!", "sub_en": "9.02 KM ENGINEERING TRIUMPH", "split": True, "callout": "15 MIN"},
+        ],
+    },
+    {
+        "id": "doc_aditya_l1_lagrange_point",
+        "category": "trending_news",
+        "gps": "15,00,000 KM FROM EARTH · L1",
+        "location_en": "SUN-EARTH L1 POINT · ISRO MISSION",
+        "wiki_slug": "Aditya-L1",
+        "search_query": "Aditya-L1 ISRO PSLV sun corona spacecraft",
+        "verified_urls": [
+            "https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?w=1080&h=1080&fit=crop",
+            "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1080&h=1080&fit=crop",
+        ],
+        "bgm_mood": "mystery_pulse",
+        "subtitle_mode": "kinetic_safe",
+        "te": {
+            "hook": "భూమికి 15 లక్షల కిలోమీటర్ల దూరంలో ఇస్రో రాకెట్ ఒక్క చుక్క ఇంధనం లేకుండా ఎలా ఆగుతుంది?",
+            "title": "ఆదిత్య-L1 రహస్యం: సూర్యుడు – భూమి మధ్య ఉన్న అదృశ్య గ్రావిటీ పార్కింగ్ స్థలం!",
+            "lines": [
+                "సూర్యుడిని 24 గంటలూ ఆగకుండా అధ్యయనం చేయడానికి ఇస్రో పంపిన ఆదిత్య-L1 ఉపగ్రహం ఎల్1 అనే ప్రత్యేక ప్రాంతంలో నిలిచింది.",
+                "ఎల్1 అంటే లాగ్రాంజ్ పాయింట్-1 — ఇక్కడ సూర్యుడి భారీ గురుత్వాకర్షణ, భూమి గురుత్వాకర్షణ రెండూ ఒకదానికొకటి సమతుల్యం అవుతాయి!",
+                "ఫలితంగా ఒక చిన్న బంతిని సరిగ్గా బ్యాలెన్స్ చేసినట్లు, శాటిలైట్ ఎక్కడికీ కొట్టుకుపోకుండా అత్యల్ప ఇంధనంతో అక్కడే తిరుగుతుంది.",
+                "ఇంకో వింత ఏమిటంటే, సూర్యుడి ఉపరితలం 6,000 డిగ్రీల వేడితో ఉంటే, దాని బయటి కరోనా పొర మాత్రం లక్షల డిగ్రీల వేడితో మండుతుంది!",
+                "ఈ ఉష్ణోగ్రత వింత ఎందుకు జరుగుతుందో, భూమిపై మొబైల్ నెట్‌వర్క్‌లను దెబ్బతీసే సౌర తుఫానులు ఎలా పుడతాయో ఆదిత్య-L1 గమనిస్తోంది.",
+                "సౌర తుఫాను భూమిని తాకే 45 నిమిషాల ముందే మనకు హెచ్చరిక పంపే అంతరిక్ష వాతావరణ రక్షకుడిగా పనిచేస్తోంది!"
+            ],
+            "tags": ["aditya l1", "lagrange point science", "isro sun mission", "telugu space"],
+            "description": "సూర్యుడు – భూమి మధ్య ఆదిత్య-L1 శాటిలైట్ కదలకుండా ఉండే L1 పాయింట్ ఫిజిక్స్ తెలుసుకోండి!",
+        },
+        "scene_cards": [
+            {"tag": "STEP 1 // 1.5M KM JOURNEY", "headline_te": "భూమికి 15 లక్షల కి.మీ దూరంలో పరీక్ష", "sub_en": "1% OF SUN-EARTH DISTANCE", "split": False, "callout": "1.5M KM"},
+            {"tag": "STEP 2 // GRAVITY BALANCE", "headline_te": "సూర్యుడు – భూమి గ్రావిటీ సమతుల్య స్థానం", "sub_en": "LAGRANGE POINT L1 HALO ORBIT", "split": True, "callout": "L1 PARKING"},
+            {"tag": "STEP 3 // CORONA MYSTERY", "headline_te": "బయటి పొర ఎందుకు లక్ష రెట్లు వేడిగా ఉంది?", "sub_en": "SOLAR FLARE & CME MONITOR", "split": False, "callout": "1M+ KELVIN"},
+            {"tag": "STEP 4 // EARTH SHIELD", "headline_te": "సౌర తుఫానుపై ముందస్తు హెచ్చరిక", "sub_en": "ISRO SPACE WEATHER GUARDIAN", "split": True, "callout": "45 MIN WARN"},
+        ],
+    },
 ]
 
 
@@ -414,14 +625,29 @@ def get_documentary_story(category: str, lang: str = "te", recent_titles: set[st
     raw_lines = list(ld["lines"])
     spoken_lines = [hook] + raw_lines if (hook and hook[:16] not in raw_lines[0]) else raw_lines
 
-    visual_urls = fetch_topic_visuals(
-        query=selected.get("search_query"),
-        slug=selected.get("wiki_slug"),
-        limit=10,
-    )
+    visual_urls = list(selected.get("verified_urls") or [])
+    if len(visual_urls) < 6:
+        fetched = fetch_topic_visuals(
+            query=selected.get("search_query"),
+            slug=selected.get("wiki_slug"),
+            limit=10,
+        )
+        for u in fetched:
+            if u not in visual_urls:
+                visual_urls.append(u)
     if len(visual_urls) < 4:
-        fallback_key = "temple_mystery" if "devotional" in target else "ancient_history"
-        for u in CURATED_TREND_VISUALS.get(fallback_key, []):
+        if "devotional" in target:
+            fallback_list = CURATED_TREND_VISUALS.get("temple_mystery", [])
+        elif "history" in target:
+            fallback_list = CURATED_TREND_VISUALS.get("ancient_history", [])
+        else:
+            fallback_list = [
+                "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1080&h=1080&fit=crop",
+                "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1080&h=1080&fit=crop",
+                "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1080&h=1080&fit=crop",
+                "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1080&h=1080&fit=crop",
+            ]
+        for u in fallback_list:
             if u not in visual_urls:
                 visual_urls.append(u)
 

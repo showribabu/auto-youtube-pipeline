@@ -747,13 +747,16 @@ def get_character_story(category: str, lang: str = "te", recent_titles: set[str]
             "visual_urls": [],
         }
 
-    # 3. Procedural unique episode generator (never trips 35-char dedup prefix!)
+    # 3. Procedural unique episode generator (never repeats any already-published angle!)
+    from content.dedup import normalize_title
     now = datetime.now(timezone.utc)
-    ep_num = int(hashlib.sha256(now.strftime("%Y%m%d%H").encode()).hexdigest()[:4], 16) % 900 + 100
+    ep_num = int(hashlib.sha256(now.strftime("%Y%m%d%H%M").encode()).hexdigest()[:4], 16) % 900 + 100
     for sid, cat, vstyle, hook, base_title, lines, backdrop, char_type, accent in PROCEDURAL_ANGLES:
-        if cat == target or True:
-            unique_title = f"ఎపిసోడ్ {ep_num}: {base_title}"[:84]
-            if not is_topic_duplicate(clean_title(unique_title), recent_titles):
+        base_norm = normalize_title(base_title)[:28]
+        if any(base_norm in t for t in recent_titles):
+            continue
+        unique_title = f"{base_title}"[:84]
+        if not is_topic_duplicate(clean_title(unique_title), recent_titles):
                 spoken_lines = [hook] + lines
                 scenes = [
                     _scene(backdrop, char_type, "shocked", "worried", "lightning_orb", "impact_shake", "flash_cut", accent, "boom", f"EP {ep_num}"),

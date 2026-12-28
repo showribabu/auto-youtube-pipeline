@@ -182,8 +182,13 @@ def _build_hud_background(gps: str = "", location_en: str = "") -> Image.Image:
     return img
 
 
-def _render_card_overlay_png(card_meta: dict, out_png: str) -> str:
-    """Create a transparent 988x1060 RGBA HUD overlay with top-left badge pill and bottom Telugu headline."""
+def _render_card_overlay_png(
+    card_meta: dict,
+    out_png: str,
+    active_step: int = 1,
+    total_steps: int = 4,
+) -> str:
+    """Create a transparent 988x1060 RGBA HUD overlay with top-left badge pill, numbered step-tracker coins, callout badge, and gold Telugu headline."""
     img = Image.new("RGBA", (CARD_W, CARD_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img, "RGBA")
 
@@ -196,12 +201,51 @@ def _render_card_overlay_png(card_meta: dict, out_png: str) -> str:
 
     # Top-left pill tag with glowing red dot
     tag = str(card_meta.get("tag", "HISTORICAL ARCHIVE")).upper()
-    font_tag = get_font(22, text=tag)
+    font_tag = get_font(21, text=tag)
     tw = d.textlength(tag, font=font_tag)
-    pw = int(tw + 62)
-    d.rounded_rectangle([24, 24, 24 + pw, 68], radius=14, fill=(10, 12, 20, 220), outline=(90, 100, 125, 190), width=2)
-    d.ellipse([40, 39, 54, 53], fill=(239, 68, 68, 255))
-    d.text((66, 35), tag, fill=(240, 242, 248, 255), font=font_tag)
+    pw = int(tw + 56)
+    d.rounded_rectangle([24, 24, 24 + pw, 66], radius=14, fill=(10, 12, 20, 225), outline=(90, 100, 125, 195), width=2)
+    d.ellipse([38, 38, 52, 52], fill=(239, 68, 68, 255))
+    d.text((62, 34), tag, fill=(240, 242, 248, 255), font=font_tag)
+
+    # Top-right Numbered Step-Tracker Coins (1 -> 2 -> 3 -> 4, inspired by viral step explainers)
+    n_steps = max(2, min(7, int(total_steps)))
+    coin_r = 18
+    coin_gap = 10
+    total_coins_w = n_steps * (coin_r * 2) + (n_steps - 1) * coin_gap
+    cx_start = CARD_W - 24 - total_coins_w + coin_r
+    cy_coin = 45
+    font_coin = get_font(20, text="1234567")
+    for s_idx in range(1, n_steps + 1):
+        ccx = cx_start + (s_idx - 1) * (coin_r * 2 + coin_gap)
+        if s_idx == active_step:
+            fill_c = (250, 204, 21, 255)
+            out_c = (255, 255, 255, 240)
+            txt_c = (15, 23, 42, 255)
+        elif s_idx < active_step:
+            fill_c = (217, 119, 6, 235)
+            out_c = (250, 204, 21, 220)
+            txt_c = (255, 255, 255, 255)
+        else:
+            fill_c = (15, 23, 42, 210)
+            out_c = (75, 85, 105, 210)
+            txt_c = (160, 174, 192, 220)
+        d.ellipse([ccx - coin_r, cy_coin - coin_r, ccx + coin_r, cy_coin + coin_r], fill=fill_c, outline=out_c, width=2)
+        num_str = str(s_idx)
+        nw = d.textlength(num_str, font=font_coin)
+        d.text((ccx - nw / 2, cy_coin - font_coin.size * 0.56), num_str, fill=txt_c, font=font_coin)
+
+    # Optional Mechanical / Metric Callout Badge above bottom headline right
+    callout = str(card_meta.get("callout", "")).strip().upper()
+    if callout:
+        font_cal = get_font(22, text=callout)
+        cw = d.textlength(callout, font=font_cal)
+        bw = int(cw + 44)
+        bx0 = CARD_W - 30 - bw
+        by0 = CARD_H - 196
+        d.rounded_rectangle([bx0, by0, bx0 + bw, by0 + 44], radius=12, fill=(14, 20, 34, 235), outline=(56, 189, 248, 240), width=2)
+        d.ellipse([bx0 + 12, by0 + 16, bx0 + 22, by0 + 26], fill=(56, 189, 248, 255))
+        d.text((bx0 + 30, by0 + 10), callout, fill=(224, 242, 254, 255), font=font_cal)
 
     # Gold Telugu Beat Headline at bottom of card
     headline_te = card_meta.get("headline_te", "")
@@ -304,6 +348,24 @@ def _make_card_motion_clip(card_img_path: str, overlay_png: str, dur: float, out
     return out_mp4
 
 
+def _make_card_video_clip(broll_mp4: str, overlay_png: str, dur: float, out_mp4: str) -> str:
+    """Use real moving video B-roll inside 988x1060 card when available (e.g. Pexels)."""
+    cmd = [
+        FFMPEG, "-y", "-v", "error",
+        "-stream_loop", "-1", "-t", f"{dur:.2f}", "-i", broll_mp4,
+        "-loop", "1", "-t", f"{dur:.2f}", "-i", overlay_png,
+        "-filter_complex",
+        f"[0:v]scale={CARD_W}:{CARD_H}:force_original_aspect_ratio=increase,crop={CARD_W}:{CARD_H},fps=30,format=rgba[bg];"
+        f"[bg][1:v]overlay=0:0:shortest=1,format=yuv420p[out]",
+        "-map", "[out]",
+        "-t", f"{dur:.2f}",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+        out_mp4,
+    ]
+    subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    return out_mp4
+
+
 def render_documentary_short(
     title: str,
     category: str,
@@ -350,8 +412,11 @@ def render_documentary_short(
     scene_clips = []
     cover_preview_path = os.path.join(work_dir, "doc_cover.jpg")
 
+    from visual.broll import fetch_vertical_video_broll
+
     for idx in range(num_scenes):
-        meta = cards[idx % len(cards)]
+        card_idx = min(len(cards) - 1, (idx * len(cards)) // num_scenes)
+        meta = cards[card_idx]
         p_main = photos[idx % len(photos)]
         p_alt = photos[(idx + 1) % len(photos)]
 
@@ -365,11 +430,20 @@ def render_documentary_short(
         scene_mp4 = os.path.join(work_dir, f"doc_scene_{idx:02d}.mp4")
 
         card_img.save(card_jpg, "JPEG", quality=94)
-        _render_card_overlay_png(meta, overlay_png)
+        _render_card_overlay_png(meta, overlay_png, active_step=card_idx + 1, total_steps=len(cards))
 
         if idx == 0:
             # Export a clean full-card still for thumbnail or visual check
             card_img.save(cover_preview_path, "JPEG", quality=94)
+
+        broll_clip = fetch_vertical_video_broll(category, work_dir, slide_idx=idx) if (idx % 2 == 1) else None
+        if broll_clip and os.path.exists(broll_clip):
+            try:
+                _make_card_video_clip(broll_clip, overlay_png, scene_dur, scene_mp4)
+                scene_clips.append(scene_mp4)
+                continue
+            except Exception as be:
+                logger.debug(f"Video B-roll scene fallback to photo zoom: {be}")
 
         _make_card_motion_clip(card_jpg, overlay_png, scene_dur, scene_mp4, motion_type=idx % 3)
         scene_clips.append(scene_mp4)

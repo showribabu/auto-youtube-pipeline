@@ -878,7 +878,10 @@ def fetch_topic_visuals(query: str | None = None, slug: str | None = None, limit
                 data = json.loads(resp.read().decode())
                 for it in data.get("items", []):
                     title = it.get("title", "").lower()
-                    if title.endswith(".svg") or any(x in title for x in ["map", "flag", "icon", "logo", "coin", "inscription", "plaque"]):
+                    if title.endswith(".svg") or any(x in title for x in [
+                        "map", "flag", "icon", "logo", "coin", "inscription", "plaque",
+                        "diagram", "chart", "flowchart", "improvement", "graph", "schema", "cycle"
+                    ]):
                         continue
                     srcset = it.get("srcset", [])
                     if srcset:
