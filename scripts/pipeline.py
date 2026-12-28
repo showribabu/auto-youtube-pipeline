@@ -135,7 +135,8 @@ def run_category(category: str, dry_run: bool = False, lang: str = "en") -> dict
 
     if is_shorts:
         tags.extend(["shorts", "viral", "trending", "youtubeshorts", "daily", "foryou"])
-        description = f"{description}\n\n#Shorts #Viral #Trending #YouTubeShorts #DailyKnowledge"
+        cta_line = "మీరు దీని గురించి ముందే విన్నారా? అవును లేదా లేదు అని కామెంట్‌లో చెప్పండి!" if lang == "te" else "Have you seen this before? Comment Yes or No below!"
+        description = f"{description}\n\n💬 {cta_line}\n\n#Shorts #Viral #Trending #YouTubeShorts #DailyKnowledge"
 
     selected_voice = get_voice(lang=lang)
 

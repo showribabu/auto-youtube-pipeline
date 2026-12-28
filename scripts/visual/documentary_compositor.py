@@ -314,8 +314,15 @@ def _build_waveform_video(total_dur: float, work_dir: str, out_mp4: str) -> str:
     return out_mp4
 
 
-def _make_card_motion_clip(card_img_path: str, overlay_png: str, dur: float, out_mp4: str, motion_type: int = 0) -> str:
-    """Animate real photo card inside 988x1060 with subtle camera zoom/pan + overlay card labels cleanly."""
+def _make_card_motion_clip(
+    card_img_path: str,
+    overlay_pattern: str,
+    overlay_fps: int,
+    dur: float,
+    out_mp4: str,
+    motion_type: int = 0,
+) -> str:
+    """Animate real photo card inside 988x1060 with camera zoom/pan + animated 8fps explainer HUD overlay."""
     fps = 30
     total_frames = max(30, int(round(dur * fps)))
 
@@ -335,7 +342,7 @@ def _make_card_motion_clip(card_img_path: str, overlay_png: str, dur: float, out
     cmd = [
         FFMPEG, "-y", "-v", "error",
         "-loop", "1", "-t", f"{dur:.2f}", "-i", card_img_path,
-        "-loop", "1", "-t", f"{dur:.2f}", "-i", overlay_png,
+        "-framerate", str(overlay_fps), "-i", overlay_pattern,
         "-filter_complex",
         f"[0:v]scale=1186:1272,zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':d={total_frames}:s={CARD_W}x{CARD_H}:fps={fps},format=rgba[bg];"
         f"[bg][1:v]overlay=0:0:shortest=1,format=yuv420p[out]",
@@ -348,12 +355,18 @@ def _make_card_motion_clip(card_img_path: str, overlay_png: str, dur: float, out
     return out_mp4
 
 
-def _make_card_video_clip(broll_mp4: str, overlay_png: str, dur: float, out_mp4: str) -> str:
-    """Use real moving video B-roll inside 988x1060 card when available (e.g. Pexels)."""
+def _make_card_video_clip(
+    broll_mp4: str,
+    overlay_pattern: str,
+    overlay_fps: int,
+    dur: float,
+    out_mp4: str,
+) -> str:
+    """Use real moving video B-roll inside 988x1060 card with animated 8fps explainer HUD overlay."""
     cmd = [
         FFMPEG, "-y", "-v", "error",
         "-stream_loop", "-1", "-t", f"{dur:.2f}", "-i", broll_mp4,
-        "-loop", "1", "-t", f"{dur:.2f}", "-i", overlay_png,
+        "-framerate", str(overlay_fps), "-i", overlay_pattern,
         "-filter_complex",
         f"[0:v]scale={CARD_W}:{CARD_H}:force_original_aspect_ratio=increase,crop={CARD_W}:{CARD_H},fps=30,format=rgba[bg];"
         f"[bg][1:v]overlay=0:0:shortest=1,format=yuv420p[out]",
@@ -378,6 +391,7 @@ def render_documentary_short(
     mixed_audio_path: str,
     ass_path: str,
     output_video_path: str,
+    hook_text: str | None = None,
 ) -> tuple[str, list[float], str | None]:
     """
     Assemble complete Documentary HUD Short with real historical/temple photos inside 988x1060 motion card,
@@ -413,6 +427,10 @@ def render_documentary_short(
     cover_preview_path = os.path.join(work_dir, "doc_cover.jpg")
 
     from visual.broll import fetch_vertical_video_broll
+    from visual.explainer_fx import build_animated_card_overlay_frames
+
+    ov_dir = os.path.join(work_dir, "ov_frames")
+    topic_kw = location_en.split("·")[0].strip() if location_en else category
 
     for idx in range(num_scenes):
         card_idx = min(len(cards) - 1, (idx * len(cards)) // num_scenes)
@@ -426,26 +444,33 @@ def render_documentary_short(
             card_img = _fit_card_single(p_main)
 
         card_jpg = os.path.join(work_dir, f"doc_card_{idx:02d}.jpg")
-        overlay_png = os.path.join(work_dir, f"doc_overlay_{idx:02d}.png")
         scene_mp4 = os.path.join(work_dir, f"doc_scene_{idx:02d}.mp4")
 
         card_img.save(card_jpg, "JPEG", quality=94)
-        _render_card_overlay_png(meta, overlay_png, active_step=card_idx + 1, total_steps=len(cards))
+        ov_pattern, ov_fps = build_animated_card_overlay_frames(
+            card_meta=meta,
+            out_dir=ov_dir,
+            scene_idx=idx,
+            dur=scene_dur + 0.5,
+            active_step=card_idx + 1,
+            total_steps=len(cards),
+            hook_text=hook_text if idx == 0 else None,
+            fps=8,
+        )
 
         if idx == 0:
-            # Export a clean full-card still for thumbnail or visual check
             card_img.save(cover_preview_path, "JPEG", quality=94)
 
-        broll_clip = fetch_vertical_video_broll(category, work_dir, slide_idx=idx) if (idx % 2 == 1) else None
+        broll_clip = fetch_vertical_video_broll(category, work_dir, slide_idx=idx, topic_query=topic_kw) if (idx in (1, 4)) else None
         if broll_clip and os.path.exists(broll_clip):
             try:
-                _make_card_video_clip(broll_clip, overlay_png, scene_dur, scene_mp4)
+                _make_card_video_clip(broll_clip, ov_pattern, ov_fps, scene_dur, scene_mp4)
                 scene_clips.append(scene_mp4)
                 continue
             except Exception as be:
                 logger.debug(f"Video B-roll scene fallback to photo zoom: {be}")
 
-        _make_card_motion_clip(card_jpg, overlay_png, scene_dur, scene_mp4, motion_type=idx % 3)
+        _make_card_motion_clip(card_jpg, ov_pattern, ov_fps, scene_dur, scene_mp4, motion_type=idx % 3)
         scene_clips.append(scene_mp4)
 
     card_track = os.path.join(work_dir, "doc_card_track.mp4")

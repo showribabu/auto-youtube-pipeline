@@ -509,10 +509,10 @@ DOCUMENTARY_STORIES = [
             "description": "గ్రావిటీకి వ్యతిరేకంగా నది నీటిని వందల మీటర్ల ఎత్తుకు ఎత్తే లిఫ్ట్ ఇరిగేషన్ ఇంజనీరింగ్ సైన్స్!",
         },
         "scene_cards": [
-            {"tag": "STEP 1 // GRAVITY CAPTURE", "headline_te": "బ్యారేజీ నుంచి భూగర్భ సొరంగంలోకి నీరు", "sub_en": "BARRAGE TO UNDERGROUND TUNNELS", "split": False, "callout": "STAGE 1"},
-            {"tag": "STEP 2 // SURGE POOLS", "headline_te": "నీటి పీడనాన్ని తగ్గించే భూగర్భ ట్యాంకులు", "sub_en": "HYDRODYNAMIC SURGE CHAMBERS", "split": True, "callout": "PRESSURE SAFE"},
-            {"tag": "STEP 3 // MEGA PUMPS", "headline_te": "618 మీటర్ల ఎత్తుకు నీటిని ఎత్తే మోటార్లు", "sub_en": "MULTI-STAGE PUMPING LIFT", "split": False, "callout": "618M LIFT"},
-            {"tag": "STEP 4 // RESERVOIR CHAIN", "headline_te": "1,800 కి.మీ కాలువల ద్వారా చెరువుల భర్తీ", "sub_en": "REVIVING DRY AGRICULTURAL BASINS", "split": True, "callout": "IRRIGATION"},
+            {"tag": "STEP 1 // GRAVITY CAPTURE", "headline_te": "బ్యారేజీ నుంచి భూగర్భ సొరంగంలోకి నీరు", "sub_en": "BARRAGE TO UNDERGROUND TUNNELS", "split": False, "callout": "STAGE 1", "arrow": "down"},
+            {"tag": "STEP 2 // SURGE POOLS", "headline_te": "నీటి పీడనాన్ని తగ్గించే భూగర్భ ట్యాంకులు", "sub_en": "HYDRODYNAMIC SURGE CHAMBERS", "split": True, "callout": "PRESSURE SAFE", "arrow": "right"},
+            {"tag": "STEP 3 // MEGA PUMPS", "headline_te": "618 మీటర్ల ఎత్తుకు నీటిని ఎత్తే మోటార్లు", "sub_en": "MULTI-STAGE PUMPING LIFT", "split": False, "callout": "618M LIFT", "arrow": "up"},
+            {"tag": "STEP 4 // RESERVOIR CHAIN", "headline_te": "1,800 కి.మీ కాలువల ద్వారా చెరువుల భర్తీ", "sub_en": "REVIVING DRY AGRICULTURAL BASINS", "split": True, "callout": "IRRIGATION", "arrow": "right"},
         ],
     },
     {

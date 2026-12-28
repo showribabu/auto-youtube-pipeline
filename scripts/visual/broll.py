@@ -34,14 +34,53 @@ CATEGORY_VIDEO_QUERIES = {
 }
 
 
-def fetch_vertical_video_broll(category: str, cache_dir: str, slide_idx: int = 0) -> str | None:
+def _fetch_wikimedia_video_broll(query: str, out_file: str, slide_idx: int = 0) -> str | None:
+    """Fetch a free Creative Commons real video clip (.webm/.mp4) from Wikimedia Commons without an API key."""
+    try:
+        # Clean to top 1-2 physical keywords so Commons video search returns real motion footage
+        words = [w for w in query.split() if len(w) > 3 and w.isalpha()][:2]
+        kw = " ".join(words) if words else "river"
+        q = urllib.parse.quote(f"filetype:video {kw}")
+        url = (
+            f"https://commons.wikimedia.org/w/api.php?action=query&generator=search"
+            f"&gsrnamespace=6&gsrsearch={q}&gsrlimit=6&prop=imageinfo&iiprop=url|mime|size&format=json"
+        )
+        req = urllib.request.Request(url, headers={"User-Agent": "OmniPulsePipeline/2.0 (admin@omnipulse.org)"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode())
+        pages = list(data.get("query", {}).get("pages", {}).values())
+        video_urls = []
+        for p in pages:
+            ii = (p.get("imageinfo") or [{}])[0]
+            mime = ii.get("mime", "")
+            u = ii.get("url", "")
+            sz = ii.get("size", 0)
+            # Reject massive >25MB raw videos to keep CI fast
+            if ("video/" in mime) and u and 100_000 < sz < 25_000_000:
+                video_urls.append(u)
+        if not video_urls:
+            return None
+        target_u = video_urls[slide_idx % len(video_urls)]
+        req_dl = urllib.request.Request(target_u, headers={"User-Agent": "OmniPulsePipeline/2.0 (admin@omnipulse.org)"})
+        with urllib.request.urlopen(req_dl, timeout=18) as r_dl, open(out_file, "wb") as f:
+            f.write(r_dl.read())
+        if os.path.exists(out_file) and os.path.getsize(out_file) > 80_000:
+            logger.info(f"✓ Wikimedia real motion video downloaded -> {out_file}")
+            return out_file
+    except Exception as e:
+        logger.debug(f"Wikimedia video fetch skipped ({query}): {e}")
+    return None
+
+
+def fetch_vertical_video_broll(category: str, cache_dir: str, slide_idx: int = 0, topic_query: str = "") -> str | None:
     """
-    Search and download a free vertical 1080x1920 MP4 video clip for the given category.
-    Supports PEXELS_API_KEY and PIXABAY_API_KEY from environment.
-    Returns path to downloaded MP4 file, or None if unavailable.
+    Search and download a free real video clip for the given category/topic.
+    1. Pexels Video API (if PEXELS_API_KEY is set).
+    2. Free Zero-API Wikimedia Commons video clips (rivers, trains, water wheels, nature).
+    Returns path to downloaded video file, or None if unavailable.
     """
     pexels_key = os.environ.get("PEXELS_API_KEY")
-    query = CATEGORY_VIDEO_QUERIES.get(category.lower(), "cinematic nature dramatic landscape")
+    query = topic_query or CATEGORY_VIDEO_QUERIES.get(category.lower(), "cinematic nature dramatic landscape")
     os.makedirs(cache_dir, exist_ok=True)
     out_file = os.path.join(cache_dir, f"broll_{category}_{slide_idx}.mp4")
 
@@ -61,7 +100,6 @@ def fetch_vertical_video_broll(category: str, cache_dir: str, slide_idx: int = 0
                 if videos:
                     target_vid = videos[slide_idx % len(videos)]
                     video_files = target_vid.get("video_files", [])
-                    # Pick best vertical HD file
                     hd_file = next((f for f in video_files if f.get("quality") == "hd" and f.get("height", 0) >= 1280), None)
                     if not hd_file and video_files:
                         hd_file = video_files[0]
@@ -75,4 +113,8 @@ def fetch_vertical_video_broll(category: str, cache_dir: str, slide_idx: int = 0
         except Exception as e:
             logger.debug(f"Pexels fetch failed: {e}")
 
-    return None
+    # 2. Zero-API Wikimedia Commons real video fallback
+    wiki_vid = os.path.join(cache_dir, f"wiki_broll_{slide_idx}.webm")
+    if os.path.exists(wiki_vid) and os.path.getsize(wiki_vid) > 80_000:
+        return wiki_vid
+    return _fetch_wikimedia_video_broll(query, wiki_vid, slide_idx=slide_idx)

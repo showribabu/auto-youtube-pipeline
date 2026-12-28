@@ -181,6 +181,7 @@ def render_pro_short(
                 mixed_audio_path=mixed_audio_path,
                 ass_path=ass_path,
                 output_video_path=output_video_path,
+                hook_text=hook_text,
             )
             return output_video_path
         except Exception as de:
