@@ -1303,5 +1303,14 @@
     "video_id": "IlTH6RQ1Wb0",
     "video_path": "/home/runner/work/auto-youtube-pipeline/auto-youtube-pipeline/output/trending_facts_te/20270102_090201_27_Shorts_te.mp4",
     "dry_run": false
+  },
+  {
+    "date": "2027-01-02",
+    "category": "history",
+    "lang": "te",
+    "title": "\u0c35\u0c46\u0c2f\u0c4d\u0c2f\u0c47\u0c33\u0c4d\u0c32 \u0c16\u0c1c\u0c41\u0c30\u0c39\u0c4b \u0c06\u0c32\u0c2f\u0c3e\u0c32 \u0c05\u0c26\u0c4d\u0c2d\u0c41\u0c24 \u0c36\u0c3f\u0c32\u0c4d\u0c2a\u0c15\u0c33 \u0c35\u0c46\u0c28\u0c41\u0c15 \u0c05\u0c38\u0c32\u0c41 \u0c1a\u0c30\u0c3f\u0c24\u0c4d\u0c30! #Shorts",
+    "video_id": "vuzNgQ70M-Y",
+    "video_path": "/home/runner/work/auto-youtube-pipeline/auto-youtube-pipeline/output/history_te/20270102_144018_Shorts_te.mp4",
+    "dry_run": false
   }
 ]
